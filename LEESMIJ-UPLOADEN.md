@@ -86,3 +86,20 @@ Alleen tekst en je cv, geen opmaak of beweging.
 Veranderd: `index.html`, `expert.html`, `moodstream.html`, `energycheck.html`, `kubo.html` en `files/CV-Shandor-ten-Hoven.pdf`. CSS en JavaScript zijn niet veranderd, dus de versie achter css/js blijft `?v=20261019b`.
 
 Met GitHub Desktop: kopieer deze bestanden over je lokale map heen, controleer in GitHub Desktop dat alleen deze zes bestanden en deze LEESMIJ veranderd zijn, schrijf een korte beschrijving zoals "Tekst en cv" en klik op "Commit to gh-pages" en daarna "Push origin".
+
+## Deze update (28 oktober 2026): MoodStream versie 2
+
+De MoodStream-case is herschreven rond versie 2, als voorlopig eindontwerp. Versie 1 staat er nog in, als het begin.
+
+- **Case-pagina (`moodstream.html`):** nieuwe opbouw: waarom je terugging, versie 1, versie 1 naast versie 2 (schuifregelaar), de zes tempo's, wat je uit versie 1 hield, de flow in vier stappen, "Tune Calm to you", type en kleur met het nieuwe design system, mobiel, werken met AI en wat je hierna zou testen.
+- **Homepage:** het MoodStream-blok laat versie 2 zien (nieuwe loop). "Where it started" toont nog steeds versie 1. Ook de regel onder de titel en je rol zijn bijgewerkt.
+- **Beelden:** nieuwe cover (`img/projects/mood_a.webp`, ook gebruikt als "Next project" op de Expert-pagina), nieuwe deelafbeelding (`img/og/og-mood.jpg`) en een nieuwe map `img/Moodstream` met alleen de beelden en video's van versie 2 en de opnieuw gerenderde schermen van versie 1.
+- **CSS:** twee kleine regels onderaan `css/style.css` (ruimte onder kopjes in de flow en de lijstjes). `moodstream.html` laadt `?v=20261028`, de andere pagina's houden `?v=20261019b`.
+
+Veranderd: `index.html`, `moodstream.html`, `expert.html`, `css/style.css`, `img/loops/mood.mp4`, `img/loops/mood.webm`, `img/loops/mood.webp`, `img/projects/mood_a.webp`, `img/og/og-mood.jpg` en de map `img/Moodstream`.
+
+Met GitHub Desktop:
+1. Verwijder in je lokale map eerst de hele map `img/Moodstream` (de oude beelden van versie 1 worden niet meer gebruikt).
+2. Kopieer de inhoud van deze update over je lokale map heen.
+3. Controleer in GitHub Desktop dat alleen bovenstaande bestanden veranderd zijn, en dat er in `img/Moodstream` oude bestanden verwijderd en nieuwe toegevoegd zijn.
+4. Schrijf een korte beschrijving zoals "MoodStream versie 2" en klik op "Commit to gh-pages" en daarna "Push origin".

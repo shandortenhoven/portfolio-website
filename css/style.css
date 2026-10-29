@@ -613,3 +613,7 @@ dialog.mnav{display:none}
   .mn-name span{display:inline-block;font-weight:800;line-height:.8;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;padding-top:.05em;transform:translateY(105%);transition:transform .3s var(--io)}
   .mnav.on .mn-name span{transform:none;transition:transform .8s var(--out) .22s}
 }
+
+/* MoodStream v2: a short paragraph under a flow step */
+.dec .what h3+p{margin-top:14px}
+.rfl .head h2,.dec .head h2{margin-bottom:14px}
