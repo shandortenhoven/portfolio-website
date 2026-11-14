@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aesop · Study · Shandor ten Hoven</title>
+<meta name="description" content="A home page that starts where the store does: at the sink. A study by Shandor ten Hoven.">
+<meta name="theme-color" content="#F4F4F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aesop · Study · Shandor ten Hoven">
+<meta property="og:description" content="A home page that starts where the store does: at the sink. A study by Shandor ten Hoven.">
+<meta property="og:image" content="https://shandortenhoven.github.io/portfolio-website/img/og/og-home.jpg">
+<meta property="og:url" content="https://shandortenhoven.github.io/portfolio-website/aesop.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="css/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261114">
+<script>
+/* entered without a page transition? then the cover does its own compress-and-reveal */
+document.documentElement.classList.add('no-vt');
+addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement.classList.remove('no-vt'); });
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="row px">
+  <a class="name" href="index.html" aria-label="Shandor ten Hoven, home"><span class="shbox" id="shbox"><span class="shf" id="navSh" style="view-transition-name:site-name">Shandor</span></span><span class="rest">ten Hoven</span></a>
+  <span class="role" aria-hidden="true">UX/UI and product designer</span>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#work" aria-current="page">Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li class="cvl"><a href="files/CV-Shandor-ten-Hoven.pdf" download>CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" tabindex="-1" class="case-wrap study" style="--pc:#EDC8BA">
+<div class="px">
+<header class="c-open" data-hoven="100,500,0">
+  <p class="c-meta idx"><a href="index.html#studies">All work</a><span class="muted">Study · Website redesign</span></p>
+  <h1 class="c-title" id="caseTitle">Aesop</h1>
+  <p class="c-lede">A home page that starts where the store does: at the sink.</p>
+  <p class="c-line"><b>Scope:</b> Home page, header and footer, on desktop and mobile. <span>Unsolicited redesign of aesop.nl, 2026. Not tested with users yet. Not affiliated with Aesop.</span></p>
+  <dl class="c-sum" aria-label="In short"><div><dt>For visitors</dt><dd>Someone new to Aesop puts a fitting product in the bag within a minute, and understands why the site looks the way it does.</dd></div><div><dt>For Aesop</dt><dd>More sales that start on the home page, while the site keeps the calm and craft of the stores. Buying must not get slower.</dd></div><div><dt>How I’d know</dt><dd>In a usability test: first product in the bag in under 60 seconds, unaided. Once live: conversion from the home page.</dd></div><div><dt>Where it stands</dt><dd>Strategy, an interactive prototype and a test plan. Not tested with users yet.</dd></div></dl>
+  <figure class="c-cover" id="caseCover"><img src="img/studies/aesop_cover.webp" alt="The home page furnished as Amsterdam: copper and dark wood on the left, a hand wash with three scent families on the right" width="2400" height="1350" fetchpriority="high"></figure>
+</header>
+<section class="blk stmt" data-hoven="96,640,0"><p class="lab">The gap</p><div class="body"><p class="bigline">In the store, someone meets you at the sink. Online, you meet a menu.</p><div class="small"><p>In an Aesop store you’re welcomed at the sink and helped to choose. The website feels busier than the stores, and that first step is missing: where do I start? There are many product lines, the names are in English, and there’s nobody to ask.</p><p>Four reasons bring people to the site. The home page serves the first two: people new to Aesop, and people buying a gift. Regular customers mostly arrive through search, a product page or an email. That order is my assumption, still to be checked against Aesop’s own data.</p></div></div></section>
+<section class="blk split" data-hoven="118,420,0"><p class="lab">The idea</p><div class="txt"><h2>Begin at the sink</h2><p>The opening works like the sink in a store. Choose a scent family, see one product that fits, and put it in your bag. Help me choose sits right under the button for anyone who isn’t sure.</p><p>Everything else is quieter, and sits where you know it from other webshops.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/aesop_mobile.webp" alt="The opening on a phone: the store, three scent families, a hand wash and Add to bag" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>The opening on a phone</figcaption></figure></div></section>
+<section class="blk dec" data-hoven="92,700,0"><p class="lab">How it works</p><div class="head"><h2>One route to the bag, two ways in</h2><p>Someone new reaches the bag in three steps. Someone unsure gets there through three questions and a recommendation.</p></div><ol><li><div class="what"><h3>At the sink</h3><p>Pick a scent family and the product changes with it. Wood and smoke brings up a different hand wash, with its notes, price and size. Add to bag is the only filled button on the page.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/aesop_sink.webp" alt="Wood and smoke selected: a hand wash with its notes, price and Add to bag" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>Wood and smoke selected</figcaption></figure></div></li><li><div class="what"><h3>Help me choose</h3><p>A consultation at the sink: say it in your own words, or answer three questions. You can always go back a question or start again. Choose “A gift” and the next question asks about budget instead of skin.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/aesop_help.webp" alt="Help me choose: question 1 of 3, beside a photo of a stone sink" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>Help me choose, question 1 of 3</figcaption></figure></div></li></ol></section>
+<section class="blk full" data-hoven="110,460,1"><p class="lab">The store</p><div class="head"><h2>Furnished as Amsterdam, or Rome</h2><p>The site picks the nearest of the eight stores and takes on its materials, and the opening says so. Tap the city to change it; the choice is remembered. Colours change, but buttons, prices and the bag never move, and text keeps at least 4.5:1 contrast in every palette.</p></div><div class="vis"><figure class="cr"><div class="im"><picture><source media="(max-width:860px)" srcset="img/studies/aesop_stores_m.webp"><img src="img/studies/aesop_stores.webp" alt="The same opening four times, furnished as Amsterdam, Rome, London and Kyoto" width="2400" height="518" loading="lazy" decoding="async"></picture></div><figcaption>The same opening, furnished as Amsterdam, Rome, London and Kyoto</figcaption></figure></div></section>
+<section class="blk choices" data-hoven="96,560,0"><p class="lab">Choices</p><div class="head"><h2>What I chose, and why</h2></div><div class="s-tbl c3"><table><colgroup><col><col><col></colgroup><thead><tr><th scope="col">Choice</th><th scope="col">Instead of</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">The store is a setting, not a button</th><td data-l="Instead of">A store selector in the header, or a welcome screen that asks which store you want</td><td data-l="Why">The store sets Aesop apart, but choosing one isn’t a task. Choosing for you saves a decision, and the city in the opening keeps it visible and easy to change. The cost: fewer people discover the other stores.</td></tr><tr><th scope="row">Start with a scent family, as at the sink</th><td data-l="Instead of">Shop all, Help me choose as the main action, or a grid of bestsellers</td><td data-l="Why">It follows the store: smell first, then choose. It leads to a product in the bag in two steps. The cost: people after one specific product go through search.</td></tr><tr><th scope="row">Help me choose on the home page, in three questions</th><td data-l="Instead of">A separate quiz page</td><td data-l="Why">Short enough to finish, with progress you can see and a way back. The cost: less precise advice than a conversation in the store.</td></tr></tbody></table></div></section>
+<section class="blk know" data-hoven="88,620,0"><p class="lab">How I’d know</p><div class="head"><h2>Targets for a first test</h2><p>There’s no Aesop data to start from, so these targets are for a usability test with five or six people. With real data, I’d measure a baseline first.</p></div><div class="s-tbl c2"><table><colgroup><col><col></colgroup><thead><tr><th scope="col">Measure</th><th scope="col">Target</th></tr></thead><tbody><tr><th scope="row">Time from landing on the home page to a product in the bag, for someone new to Aesop</th><td data-l="Target" class="tg">Under 60 seconds, unaided</td></tr><tr><th scope="row">Help me choose: people who start question 1, reach the advice and add something</th><td data-l="Target" class="tg">4 of 5 finish, half add to bag</td></tr><tr><th scope="row">Ease, asked after each task, on a scale of 1 to 7</th><td data-l="Target" class="tg">6 or higher on average</td></tr><tr><th scope="row">Asked “Why these colours?”, people mention the store</th><td data-l="Target" class="tg">4 of 5</td></tr></tbody></table></div><dl><div><dt>The business goal</dt><dd>Conversion from the home page. That only shows once the site is live, so the test looks at what leads to it.</dd></div><div><dt>What would change my mind</dt><dd>If many people switch stores without buying, the store setting distracts from buying instead of supporting it.</dd></div><div><dt>Still open</dt><dd>Do people still recognise the products when the colours change per store?</dd></div></dl></section>
+<p class="s-foot">Independent concept. Not commissioned by or affiliated with Aesop. Images are generated, not real stores or packaging. Prices are illustrative.</p>
+<a class="c-next" href="a-little-company.html" data-hoven="110,600,0"><span class="lbl"><span>Next study</span><span class="muted">Studio Arhoj · webshop concept</span></span><span class="nn" id="nextName">A little company</span><span class="ni" id="nextImg" style="--pc:#E8E1D5"><img src="img/studies/arhoj_cover.webp" alt="" loading="lazy" width="2400" height="1350"></span></a>
+</div>
+</main>
+<footer class="c-foot px" id="contact" aria-labelledby="contactTitle" data-hoven="80,820,0">
+  <h2 id="contactTitle">Get in touch.</h2>
+  <div class="row"><a class="mail" href="mailto:shandortenhoven@gmail.com">shandortenhoven@gmail.com</a><button class="copy" id="copy" type="button"><span class="a">Copy address</span><span class="b" aria-hidden="true">Copied</span></button><span class="sr" id="copyStatus" role="status"></span></div>
+  <div class="row"><a class="ln" href="https://www.linkedin.com/in/shandortenhoven" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a class="ln" href="files/CV-Shandor-ten-Hoven.pdf" download>Download CV (PDF)</a><a class="ln" href="index.html#studies">All work</a></div>
+  <div class="colo"><span>Shandor ten Hoven, Amsterdam</span><span>Supervised by <button class="gusbtn" type="button" aria-label="Say hi to Gus">Gus</button></span></div>
+</footer>
+<script src="js/scripts.js?v=20261114" defer></script>
+</body>
+</html>

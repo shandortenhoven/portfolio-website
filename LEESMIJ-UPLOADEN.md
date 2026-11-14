@@ -1,3 +1,17 @@
+# Update november 2026: Studies
+
+Nieuw in deze versie:
+
+- Een sectie **Studies** op de homepage, onder Selected work: Anatomy of Japan, Film Twin, Aesop en A little company. Selected work zelf is niet veranderd.
+- Vier nieuwe pagina's: `anatomy-of-japan.html`, `film-twin.html`, `aesop.html`, `a-little-company.html`.
+- Beelden in `img/studies/`, gemaakt uit je eigen prototypes.
+- De splash zegt nu "4 cases, 4 studies"; `sitemap.xml` heeft de vier nieuwe pagina's.
+- Versienummer van CSS en JavaScript is `?v=20261114`, zodat browsers de nieuwe versie laden.
+
+Met GitHub Desktop: kopieer de inhoud van deze map over je lokale `portfolio-website`-map (branch `gh-pages`), controleer de wijzigingen in GitHub Desktop, commit en klik op "Push origin".
+
+---
+
 # Portfolio live zetten op GitHub Pages
 
 Deze map is de complete website: homepage, vier case studies, een 404-pagina en alle beelden, lettertypes, CSS en JavaScript. Er is geen build-stap nodig.
@@ -6,6 +20,7 @@ Deze map is de complete website: homepage, vier case studies, een 404-pagina en 
 
 - `index.html` – homepage (splash, projectindex in volgorde Expert, MoodStream, Energy Check, Kubo, about, contact)
 - `moodstream.html`, `energycheck.html`, `kubo.html`, `expert.html` – de case studies
+- `anatomy-of-japan.html`, `film-twin.html`, `aesop.html`, `a-little-company.html` – de studies
 - `404.html` – foutpagina in dezelfde stijl
 - `css/style.css` – alle opmaak
 - `js/scripts.js` – alle beweging en interactie

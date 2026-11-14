@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Film Twin · Study · Shandor ten Hoven</title>
+<meta name="description" content="Two minutes that turn an empty profile into a portrait of your taste. A study by Shandor ten Hoven.">
+<meta name="theme-color" content="#F4F4F1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Film Twin · Study · Shandor ten Hoven">
+<meta property="og:description" content="Two minutes that turn an empty profile into a portrait of your taste. A study by Shandor ten Hoven.">
+<meta property="og:image" content="https://shandortenhoven.github.io/portfolio-website/img/og/og-home.jpg">
+<meta property="og:url" content="https://shandortenhoven.github.io/portfolio-website/film-twin.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="css/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261114">
+<script>
+/* entered without a page transition? then the cover does its own compress-and-reveal */
+document.documentElement.classList.add('no-vt');
+addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement.classList.remove('no-vt'); });
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="row px">
+  <a class="name" href="index.html" aria-label="Shandor ten Hoven, home"><span class="shbox" id="shbox"><span class="shf" id="navSh" style="view-transition-name:site-name">Shandor</span></span><span class="rest">ten Hoven</span></a>
+  <span class="role" aria-hidden="true">UX/UI and product designer</span>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#work" aria-current="page">Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li class="cvl"><a href="files/CV-Shandor-ten-Hoven.pdf" download>CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" tabindex="-1" class="case-wrap study" style="--pc:#14181C">
+<div class="px">
+<header class="c-open" data-hoven="100,500,0">
+  <p class="c-meta idx"><a href="index.html#studies">All work</a><span class="muted">Study · Onboarding</span></p>
+  <h1 class="c-title" id="caseTitle">Film Twin</h1>
+  <p class="c-lede">Two minutes that turn an empty profile into a portrait of your taste.</p>
+  <p class="c-line"><b>Scope:</b> The first-run flow for new Letterboxd members, on app and web. <span>Independent concept, 2026. Not tested with users yet. Not affiliated with Letterboxd.</span></p>
+  <dl class="c-sum" aria-label="In short"><div><dt>For new members</dt><dd>Leave the first session with a profile that says something about you, without it feeling like data entry.</dd></div><div><dt>For Letterboxd</dt><dd>A feed and recommendations with something to work with from day one, and new members who come back in their first week.</dd></div><div><dt>How I’d know</dt><dd>Films marked and members followed in the first session. Return within seven days.</dd></div><div><dt>Where it stands</dt><dd>Flow, scoring rules and growth model, for app and web. Not tested yet.</dd></div></dl>
+  <figure class="c-cover" id="caseCover"><img src="img/studies/filmtwin_cover.webp" alt="Four screens: films you’ve seen, a question, meeting your twin, and your profile three weeks later" width="2400" height="1350" fetchpriority="high"></figure>
+</header>
+<section class="blk stmt" data-hoven="96,640,0"><p class="lab">The gap</p><div class="body"><p class="bigline">A new profile is empty, and so is everything that depends on it.</p><div class="small"><p>New members arrive with years of films in their head and nothing on their profile. They follow nobody and have logged nothing, so the feed and the recommendations both start generic. The first ask is admin: a welcome page of tips, then marking films one poster at a time.</p><p>On Letterboxd, profiles are read by others, and the four favourites work as a self-portrait. A half-empty profile feels exposing. The culture also runs on shorthand, which gives a character something true to stand for.</p></div></div></section>
+<section class="blk split" data-hoven="118,420,0"><p class="lab">The idea</p><div class="txt"><h2>Self-expression instead of data entry</h2><p>Three short steps that each write real data to your profile: films you’ve seen, four questions and your four favourites. At the end you meet your film twin, a character drawn from your taste.</p><p>The twin has one job: reading your taste back to you. After that it stays quiet and changes as you log.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/filmtwin_welcome.webp" alt="Welcome screen: three quick steps fill your profile, and one of four twins is yours" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>The welcome screen: about two minutes</figcaption></figure></div></section>
+<section class="blk dec" data-hoven="92,700,0"><p class="lab">How it works</p><div class="head"><h2>Three steps, then a twin that keeps changing</h2><p>Every step can be skipped, and every answer ends up on your profile.</p></div><ol><li><div class="what"><h3>Which of these have you seen?</h3><p>Tap the films you’ve watched; rough memories count. Five or more gives a sharper match, and the progress bar shows how close you are.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/filmtwin_seen.webp" alt="A grid of nine films, four of them marked as seen" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>Step one: films you’ve seen</figcaption></figure></div></li><li><div class="what"><h3>Meet your twin</h3><p>Each twin is drawn in a cinema aspect ratio that says how you watch. The Slow Burn is 2.39 : 1, like the films you’re willing to wait for. Under it, the reasons, in your own films.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/filmtwin_reveal.webp" alt="The Slow Burn: a wide orange frame with heavy-lidded eyes, and why it was chosen" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>The reveal</figcaption></figure></div></li><li><div class="what"><h3>Three weeks later</h3><p>The twin never chats. It sits on your profile and shifts slowly as your logs change: four horror films in your last six, and The Night Shift starts creeping in.</p></div><div class="vis"><figure class="cr"><div class="im"><img src="img/studies/filmtwin_later.webp" alt="Profile three weeks later: a tall blue twin rises behind the orange one" width="660" height="1428" loading="lazy" decoding="async"></div><figcaption>Living with your twin</figcaption></figure></div></li></ol></section>
+<section class="blk choices" data-hoven="96,560,0"><p class="lab">Choices</p><div class="head"><h2>What I chose, and why</h2></div><div class="s-tbl c3"><table><colgroup><col><col><col></colgroup><thead><tr><th scope="col">Choice</th><th scope="col">Instead of</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">A character that reads your taste back</th><td data-l="Instead of">A companion chat, where a character asks about your taste</td><td data-l="Why">On a platform built on human-written reviews, an AI voice competes with the community, and this audience is likely to read it as a gimmick.</td></tr><tr><th scope="row">Three short steps that each write to your profile</th><td data-l="Instead of">Swipe to rate, film after film</td><td data-l="Why">Swiping gives fast data, but it’s still data entry, and it leaves you with nothing to keep or show.</td></tr><tr><th scope="row">The twin is private by default</th><td data-l="Instead of">Showing it on your profile straight away</td><td data-l="Why">You choose whether it shows. Taste is personal, and a profile is read by others.</td></tr></tbody></table></div></section>
+<section class="blk know" data-hoven="88,620,0"><p class="lab">How I’d know</p><div class="head"><h2>What I’d measure</h2><p>The flow is designed, not tested. These are the three numbers I’d watch once it’s live.</p></div><div class="s-tbl c2"><table><colgroup><col><col></colgroup><thead><tr><th scope="col">Measure</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Films marked in the first session</th><td data-l="Why it matters" class="tg">Recommendations need something to work with</td></tr><tr><th scope="row">Members followed in the first session</th><td data-l="Why it matters" class="tg">A feed worth reading needs people in it</td></tr><tr><th scope="row">Return within seven days</th><td data-l="Why it matters" class="tg">Whether the profile gave people a reason to come back</td></tr></tbody></table></div><dl><div><dt>The business goal</dt><dd>New members who stay. Return within seven days is the earliest sign of that.</dd></div><div><dt>What would change my mind</dt><dd>If films marked goes up but nobody comes back within the week, the quiz works and the twin doesn’t.</dd></div><div><dt>Still open</dt><dd>Whether this audience reads the twin as a self-portrait or as a mascot. That’s the first thing I’d test.</dd></div></dl></section>
+<p class="s-foot">Independent concept. Not commissioned by or affiliated with Letterboxd. Film posters are replaced by typographic tiles.</p>
+<a class="c-next" href="aesop.html" data-hoven="110,600,0"><span class="lbl"><span>Next study</span><span class="muted">Aesop · website redesign</span></span><span class="nn" id="nextName">Aesop</span><span class="ni" id="nextImg" style="--pc:#EDC8BA"><img src="img/studies/aesop_cover.webp" alt="" loading="lazy" width="2400" height="1350"></span></a>
+</div>
+</main>
+<footer class="c-foot px" id="contact" aria-labelledby="contactTitle" data-hoven="80,820,0">
+  <h2 id="contactTitle">Get in touch.</h2>
+  <div class="row"><a class="mail" href="mailto:shandortenhoven@gmail.com">shandortenhoven@gmail.com</a><button class="copy" id="copy" type="button"><span class="a">Copy address</span><span class="b" aria-hidden="true">Copied</span></button><span class="sr" id="copyStatus" role="status"></span></div>
+  <div class="row"><a class="ln" href="https://www.linkedin.com/in/shandortenhoven" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a class="ln" href="files/CV-Shandor-ten-Hoven.pdf" download>Download CV (PDF)</a><a class="ln" href="index.html#studies">All work</a></div>
+  <div class="colo"><span>Shandor ten Hoven, Amsterdam</span><span>Supervised by <button class="gusbtn" type="button" aria-label="Say hi to Gus">Gus</button></span></div>
+</footer>
+<script src="js/scripts.js?v=20261114" defer></script>
+</body>
+</html>

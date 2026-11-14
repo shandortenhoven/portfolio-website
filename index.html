@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://shandortenhoven.github.io/portfolio-website/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="css/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261019b">
+<link rel="stylesheet" href="css/style.css?v=20261114">
 <script>
 /* entered without a page transition? then the cover does its own compress-and-reveal */
 document.documentElement.classList.add('no-vt');
@@ -30,7 +30,7 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
     <p class="who"><b>UX/UI and product designer</b> with a background in fashion and nearly ten years in hospitality.</p>
     <p class="ask">Where would you like to start?</p>
     <ul class="index" aria-label="Start here">
-      <li><a href="#work" data-go="work" data-hint="work"><span class="lbl">See the work</span><span class="hint">4 projects</span></a></li>
+      <li><a href="#work" data-go="work" data-hint="work"><span class="lbl">See the work</span><span class="hint">4 cases, 4 studies</span></a></li>
       <li><a href="#about" data-go="about" data-hint="about"><span class="lbl">About me</span><span class="hint">Background and skills</span></a></li>
       <li><a href="#contact" data-go="contact" data-hint="contact"><span class="lbl">Get in touch</span><span class="hint">Email, LinkedIn, CV</span></a></li>
     </ul>
@@ -89,6 +89,19 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
 </div></div>
 </section>
 
+<section class="studies px" id="studies" data-sec="work" data-hoven="110,520,0" aria-labelledby="studiesTitle">
+  <div class="s-head"><h2 class="s-lab" id="studiesTitle">Studies</h2><p class="s-intro">Shorter, self-initiated concepts for existing products. Not commissioned by or affiliated with the brands.</p></div>
+  <div class="s-list">
+    <ol>
+      <li class="s-row on" style="--pc:#ECE9E4"><a href="anatomy-of-japan.html"><span class="s-th" aria-hidden="true"><img src="img/studies/anatomy_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span><h3 class="s-t">Anatomy of Japan</h3><span class="s-d"><span class="kind">adidas CONFIRMED · app feature</span><span class="one">Hold one detail still and swap the shoe underneath.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row" style="--pc:#14181C"><a href="film-twin.html"><span class="s-th" aria-hidden="true"><img src="img/studies/filmtwin_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span><h3 class="s-t">Film Twin</h3><span class="s-d"><span class="kind">Letterboxd · onboarding</span><span class="one">Two minutes that turn an empty profile into a portrait of your taste.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row" style="--pc:#EDC8BA"><a href="aesop.html"><span class="s-th" aria-hidden="true"><img src="img/studies/aesop_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span><h3 class="s-t">Aesop</h3><span class="s-d"><span class="kind">Aesop · website redesign</span><span class="one">A home page that starts where the store does: at the sink.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row" style="--pc:#E8E1D5"><a href="a-little-company.html"><span class="s-th" aria-hidden="true"><img src="img/studies/arhoj_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span><h3 class="s-t">A little company</h3><span class="s-d"><span class="kind">Studio Arhoj · webshop concept</span><span class="one">See how a Ghost works next to other Arhoj pieces before you choose the next one.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+    </ol>
+    <div class="s-pv" aria-hidden="true"><img class="on" src="img/studies/anatomy_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img src="img/studies/filmtwin_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img src="img/studies/aesop_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img src="img/studies/arhoj_pv.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
 <section class="inter" id="inter" data-hoven="125,260,0" data-sec="background" aria-label="Background">
   <p class="b1 px"><span class="v" id="v1">Fashion</span> trained my eye.</p>
   <p class="b2 px">Hospitality taught me to notice where people get<br> <span class="v" id="v2">stuck.</span></p>
@@ -126,6 +139,6 @@ addEventListener('pagereveal',e=>{ if(!e.viewTransition||!window.navigation||!na
   e.viewTransition.finished.finally(()=>{ s.style.viewTransitionName=''; if(t)t.style.viewTransitionName=''; s.style.transition=''; });
 });
 </script>
-<script src="js/scripts.js?v=20261019b" defer></script>
+<script src="js/scripts.js?v=20261114" defer></script>
 </body>
 </html>
