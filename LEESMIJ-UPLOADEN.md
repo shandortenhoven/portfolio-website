@@ -6,7 +6,9 @@ Nieuw in deze versie:
 - Vier nieuwe pagina's: `anatomy-of-japan.html`, `film-twin.html`, `aesop.html`, `a-little-company.html`.
 - Beelden in `img/studies/`, gemaakt uit je eigen prototypes.
 - De splash zegt nu "4 cases, 4 studies"; `sitemap.xml` heeft de vier nieuwe pagina's.
-- Versienummer van CSS en JavaScript is `?v=20261114`, zodat browsers de nieuwe versie laden.
+- Korte video's (MP4 en WebM, met een stilstaand beeld als poster) naast de Studies-lijst en bij "The idea" op elke studiepagina. Met verminderde beweging of databesparing blijft het stilstaande beeld staan.
+- Minder ruimte tussen Selected work en Studies, en een link "4 studies below" bovenaan Selected work.
+- Versienummer van CSS en JavaScript is `?v=20261115`, zodat browsers de nieuwe versie laden.
 
 Met GitHub Desktop: kopieer de inhoud van deze map over je lokale `portfolio-website`-map (branch `gh-pages`), controleer de wijzigingen in GitHub Desktop, commit en klik op "Push origin".
 

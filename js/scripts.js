@@ -319,14 +319,19 @@ else {
 /* pointing at a row, or tabbing to it, stretches its title and moves the picture beside it; the first one is out when the list scrolls in */
 (() => {
   const sec=document.getElementById('studies'); if(!sec) return;
-  const list=sec.querySelector('.s-list'), rows=[...sec.querySelectorAll('.s-row')], pv=sec.querySelector('.s-pv'), imgs=pv?[...pv.querySelectorAll('img')]:[];
+  const list=sec.querySelector('.s-list'), rows=[...sec.querySelectorAll('.s-row')], pv=sec.querySelector('.s-pv'), imgs=pv?[...pv.querySelectorAll('img,video')]:[];
   let cur=0;
   const place=()=>{ const r=rows[cur]; if(!r||!pv||!pv.offsetHeight) return;
     const lr=list.getBoundingClientRect(), rr=r.getBoundingClientRect(), h=pv.offsetHeight;
     const y=Math.max(-h*.12, Math.min(rr.top-lr.top+rr.height/2-h/2, lr.height-h*.88));
     pv.style.setProperty('--y', Math.round(y)+'px'); };
-  const set=i=>{ if(i!==cur){ cur=i; rows.forEach((r,j)=>r.classList.toggle('on',j===i)); imgs.forEach((im,j)=>im.classList.toggle('on',j===i)); } place(); };
+  const canLoop=!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData);
+  let inView=false;
+  const sync=()=>imgs.forEach((v,j)=>{ if(v.tagName!=='VIDEO') return;
+    if(canLoop && inView && j===cur && v.offsetParent!==null){ if(!v.getAttribute('src')&&v.dataset.src) v.src=v.dataset.src+(v.canPlayType('video/mp4; codecs="avc1.640028"')?'.mp4':'.webm'); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+    else if(!v.paused) setTimeout(()=>{ if(j!==cur||!inView) v.pause(); }, 750); });
+  const set=i=>{ if(i!==cur){ cur=i; rows.forEach((r,j)=>r.classList.toggle('on',j===i)); imgs.forEach((im,j)=>im.classList.toggle('on',j===i)); const v=imgs[i]; if(v&&v.tagName==='VIDEO'&&canLoop){ try{ v.currentTime=0; }catch(e){} } } place(); sync(); };
   rows.forEach((r,i)=>{ r.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') set(i); }); r.addEventListener('focusin',()=>set(i)); });
-  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ sec.classList.add('in'); place(); } }),{threshold:.2}).observe(list);
+  new IntersectionObserver(es=>es.forEach(e=>{ inView=e.isIntersecting; if(inView){ sec.classList.add('in'); place(); } sync(); }),{threshold:.2}).observe(list);
   addEventListener('resize',place); place();
 })();
