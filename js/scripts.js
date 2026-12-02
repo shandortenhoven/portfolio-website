@@ -83,6 +83,13 @@ addEventListener('pageswap', e => {
     <div class="mn-name" aria-hidden="true"><span>Shandor</span></div>`;
   document.body.appendChild(dlg);
   document.documentElement.classList.add('has-mnav');
+  const MENU_STYLE = 'drop';   // 'sheet' (full screen), 'drop' (pushes the page down) or 'pleats' (layered)
+  const askedStyle = (location.search.match(/[?&]menu=(sheet|drop|pleats)/) || [])[1];
+  const mStyle = askedStyle || MENU_STYLE;
+  if (mStyle !== 'sheet') document.documentElement.dataset.menu = mStyle;
+  if (mStyle === 'pleats') ['a','b'].forEach(c => { const d = document.createElement('div'); d.className = 'mn-ply ' + c; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); });
+  // drop: tapping the page that was pushed down closes the menu
+  dlg.addEventListener('click', e => { if (mStyle === 'drop' && e.target === dlg && e.clientY > dlg.getBoundingClientRect().bottom) close(); });
   const mLinks=[...dlg.querySelectorAll('.mn-list a')], nameEl=dlg.querySelector('.mn-name span');
   const fitName=()=>{ nameEl.style.fontSize='100px'; const w=nameEl.getBoundingClientRect().width||1; nameEl.style.fontSize=(100*nameEl.parentElement.clientWidth/w)+'px'; };
   let busy=false;
@@ -96,8 +103,9 @@ addEventListener('pageswap', e => {
     fitName(); void dlg.offsetWidth; dlg.classList.add('on');
   }
   function close(after){
-    if(!dlg.open || busy) return; busy=true; dlg.classList.remove('on');
-    setTimeout(()=>{ dlg.close(); busy=false; document.documentElement.classList.remove('mn-open'); btn.setAttribute('aria-expanded','false'); if(after) after(); else btn.focus(); }, reduce?0:420);
+    if(!dlg.open || busy) return; busy=true; dlg.classList.remove('on'); if(document.documentElement.dataset.menu) document.documentElement.classList.add('mn-closing');
+    if(document.documentElement.dataset.menu) document.documentElement.classList.remove('mn-open');
+    setTimeout(()=>{ dlg.close(); busy=false; document.documentElement.classList.remove('mn-open','mn-closing'); btn.setAttribute('aria-expanded','false'); if(after) after(); else btn.focus(); }, reduce?0:420);
   }
   btn.addEventListener('click',open);
   dlg.querySelector('.mn-x').addEventListener('click',()=>close());
@@ -334,4 +342,96 @@ else {
   rows.forEach((r,i)=>{ r.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') set(i); }); r.addEventListener('focusin',()=>set(i)); });
   new IntersectionObserver(es=>es.forEach(e=>{ inView=e.isIntersecting; if(inView){ sec.classList.add('in'); place(); } sync(); }),{threshold:.2}).observe(list);
   addEventListener('resize',place); place();
+})();
+
+/* =================== GUS AT THE DOOR =================== */
+/* Shows up once you are past the first screen, steps aside near the footer, and says hi once per visit. */
+(() => {
+  const MAIL = 'shandortenhoven@gmail.com';
+  const LINES = { peek: 'Hi, I’m Gus.', name: 'Gus · head of supervision', msg: 'Hi, I’m Gus. Like what my dad made?', cta: 'Get in touch' };
+  const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  const wrap = document.createElement('div'); wrap.className = 'gl'; wrap.hidden = true;
+  wrap.innerHTML = `<div class="gl-card" id="glCard" role="dialog" aria-labelledby="glName" hidden>
+      <img class="gl-dog" src="img/gus/gus.svg" alt="" width="916" height="859" loading="lazy" decoding="async">
+      <button class="gl-x" type="button" aria-label="Close"><span aria-hidden="true">×</span></button>
+      <p class="gl-name" id="glName">${LINES.name}</p>
+      <p class="gl-msg">${LINES.msg}</p>
+      <a class="gl-cta" href="mailto:${MAIL}">${LINES.cta}<span aria-hidden="true">→</span></a>
+      <p class="gl-addr">${MAIL}</p>
+    </div>
+    <p class="gl-peek" aria-hidden="true">${LINES.peek}</p>
+    <button class="gl-btn" type="button" aria-expanded="false" aria-controls="glCard" aria-label="Say hi to Gus">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-35 16 16)" fill="currentColor"><rect x="8" y="13" width="16" height="6" rx="1"/><circle cx="8" cy="12.6" r="3.4"/><circle cx="8" cy="19.4" r="3.4"/><circle cx="24" cy="12.6" r="3.4"/><circle cx="24" cy="19.4" r="3.4"/></g></svg>
+    </button>`;
+  document.body.appendChild(wrap);
+  const btn = wrap.querySelector('.gl-btn'), card = wrap.querySelector('.gl-card'), peek = wrap.querySelector('.gl-peek'), x = wrap.querySelector('.gl-x'), cta = wrap.querySelector('.gl-cta');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let past = false, nearFoot = false, peekT = null;
+  const show = () => { const on = past && !nearFoot; if (on) { wrap.hidden = false; requestAnimationFrame(() => wrap.classList.add('in')); } else if (!card.classList.contains('on')) { wrap.classList.remove('in'); setTimeout(() => { if (!wrap.classList.contains('in')) wrap.hidden = true; }, reduce ? 0 : 500); } };
+  const onScroll = () => { const p = scrollY > innerHeight * .6; if (p !== past) { past = p; show(); } };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const foot = document.querySelector('footer');
+  if (foot && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { nearFoot = e.isIntersecting; if (nearFoot) close(false); show(); }), { threshold: .15 }).observe(foot);
+  function open() {
+    clearTimeout(peekT); peek.classList.remove('on'); store('gus-said-hi', '1');
+    card.hidden = false; void card.offsetWidth; card.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+    setTimeout(() => cta.focus({ preventScroll: true }), reduce ? 0 : 250);
+  }
+  function close(focusBtn = true) {
+    if (card.hidden) return;
+    card.classList.remove('on'); btn.setAttribute('aria-expanded', 'false');
+    setTimeout(() => { if (!card.classList.contains('on')) card.hidden = true; }, reduce ? 0 : 360);
+    if (focusBtn) btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', () => card.hidden ? open() : close());
+  peek.addEventListener('click', open);
+  x.addEventListener('click', () => close());
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) close(); });
+  document.addEventListener('pointerdown', e => { if (!card.hidden && !wrap.contains(e.target)) close(false); });
+  // one short hello per visit, once someone has spent a little time with the work
+  if (!store('gus-said-hi')) setTimeout(function hello() {
+    if (!past || nearFoot || !card.hidden || document.documentElement.classList.contains('mn-open')) { peekT = setTimeout(hello, 4000); return; }
+    store('gus-said-hi', '1'); peek.classList.add('on'); peekT = setTimeout(() => peek.classList.remove('on'), 6000);
+  }, 15000);
+})();
+
+/* =================== DESKTOP BAR =================== */
+(() => {
+  const nav = document.getElementById('nav'); if (!nav) return;
+  const list = nav.querySelector('nav'), links = [...nav.querySelectorAll('nav a')];
+  // CV says it downloads
+  const cv = nav.querySelector('nav a[download]');
+  if (cv && !cv.querySelector('.dl')) { cv.insertAdjacentHTML('beforeend', '<span class="dl" aria-hidden="true">↓</span>'); cv.setAttribute('aria-label', 'Download CV (PDF)'); }
+  // one line that slides under the part of the site you are in, and previews where a link goes
+  const ind = document.createElement('span'); ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); list.appendChild(ind);
+  const isCase = !!document.getElementById('caseTitle');
+  const lastLink = links[links.length - 1];
+  const current = () => links.find(a => a !== lastLink && /^(true|page)$/.test(a.getAttribute('aria-current') || '')) || (isCase ? links.find(a => /#work$/.test(a.getAttribute('href'))) : null);
+  let hover = null, shown = null;
+  const place = () => {
+    const a = hover || current();
+    if (a === shown && a) return; shown = a;
+    if (!a) { ind.style.setProperty('--w', 0); return; }
+    const lr = list.getBoundingClientRect(), r = (a.firstChild && a.firstChild.nodeType === 3 ? (() => { const g = document.createRange(); g.selectNodeContents(a); return g.getBoundingClientRect(); })() : a.getBoundingClientRect());
+    ind.style.setProperty('--x', (r.left - lr.left) + 'px'); ind.style.setProperty('--w', Math.round(r.width));
+  };
+  links.forEach(a => { if (a === lastLink) return;
+    a.addEventListener('pointerenter', () => { hover = a; shown = null; place(); });
+    a.addEventListener('pointerleave', () => { hover = null; shown = null; place(); });
+    a.addEventListener('focus', () => { hover = a; shown = null; place(); });
+    a.addEventListener('blur', () => { hover = null; shown = null; place(); }); });
+  new MutationObserver(() => { if (!hover) place(); }).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  addEventListener('resize', () => { shown = null; place(); });
+  document.fonts && document.fonts.ready.then(() => { shown = null; place(); });
+  place();
+  // case and study pages: the title takes the middle of the bar once it has scrolled away, with a reading line along the bottom
+  const title = document.getElementById('caseTitle'), role = nav.querySelector('.role');
+  if (title && role) {
+    const kind = (document.querySelector('.c-meta .muted') || {}).textContent || '';
+    role.innerHTML = `<span class="r-a">${role.textContent.trim()}</span><span class="r-b">${title.textContent.trim()}${kind ? '<span class="k"> · ' + kind.replace(/^Study · /, '') + '</span>' : ''}</span>`;
+    new IntersectionObserver(es => es.forEach(e => nav.classList.toggle('ctx', !e.isIntersecting && e.boundingClientRect.top < 0)), { rootMargin: '-60px 0px 0px 0px' }).observe(title);
+    const prog = document.createElement('span'); prog.className = 'nav-prog'; prog.setAttribute('aria-hidden', 'true'); nav.appendChild(prog);
+    let raf = 0; const upd = () => { raf = 0; const end = (document.getElementById('contact') || document.body).offsetTop - innerHeight; prog.style.setProperty('--p', Math.max(0, Math.min(1, scrollY / Math.max(1, end))).toFixed(4)); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  }
 })();
