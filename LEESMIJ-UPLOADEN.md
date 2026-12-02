@@ -1,3 +1,21 @@
+# Update december 2026: titel, CV, leesbaarheid, Gus en het menu
+
+Nieuw in deze versie:
+
+- Nieuwe titel overal: "Product designer · UX/UI and brand". In de menubalk van elke pagina, de paginatitel en beschrijving (ook wat Google en LinkedIn tonen), de splash, de contactpagina en de eerste zin van About.
+- Nieuw CV in `files/CV-Shandor-ten-Hoven.pdf`: dezelfde titel, de eerste zin van je profiel aangepast, en bij Clink Hostels een regel over het jaarbudget, de forecast en de P&L-meetings. De jaartallen staan nu in hetzelfde lettertype als de rest.
+- Kleine tekst is beter leesbaar: labels, hints en "Supervised by Gus" groeien mee met het scherm (minimaal 14 px).
+- Gus verschijnt rechtsonder als rondje met een hondensnoepje, zodra je voorbij de splash scrolt. Hij zegt hallo en "Get in touch" opent je e-mail. Hij verdwijnt bij de footer en in het menu.
+- Mobiel menu: het paneel schuift van boven in en duwt de pagina mee omlaag.
+- Desktop menubalk: een blauwe lijn onder de sectie waar je bent, Contact als knop, een pijltje bij CV (download), en op case-pagina's de titel van het project in het midden met een leesvoortgang onderaan. Tussen 861 en 1000 px breed valt de titel in het midden weg, zodat de links ruimte houden.
+- Versienummer van CSS en JavaScript is `?v=20261202d` in alle pagina's.
+
+Ruim ook de dubbele bestanden op die de Finder heeft gemaakt: `index 2.html`, `moodstream 2.html`, `robots 2.txt` en `LEESMIJ-UPLOADEN 2.md`. Die horen niet op de site en zitten niet in deze zip.
+
+Met GitHub Desktop: kopieer de inhoud van deze map over je lokale `portfolio-website`-map (branch `gh-pages`), controleer de wijzigingen, commit en klik op "Push origin".
+
+---
+
 # Update december 2026: Footnote Coffee
 
 Nieuw in deze versie:

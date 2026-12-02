@@ -784,3 +784,6 @@ html.mn-open .gl{display:none}
 @media (max-width:860px){ .nav-ind,.nav-prog,.nav .role .r-b{display:none} }
 @media (max-width:1140px){ .nav .role .r-b .k{display:none} }
 @media (prefers-reduced-motion:reduce){ .nav-ind,.nav .role>span{transition:none!important} }
+
+/* Role line: hide where the bar gets tight */
+@media (min-width:861px) and (max-width:1000px){ .nav .role{display:none} }
