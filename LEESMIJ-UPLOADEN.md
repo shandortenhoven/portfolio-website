@@ -3,9 +3,9 @@
 Nieuw in deze versie:
 
 - Een nieuwe case `footnote.html`: Footnote Coffee, brand identity, gemarkeerd als lopend project. Met het onderzoek (metingen van de live site, de concurrentie), vijf ontwerpkeuzes, het logo met en zonder tekst, beide richtingen op desktop en op de telefoon, en wat nog open staat.
-- Footnote is de vijfde naam in Selected work. Dezelfde interface: titel, korte beschrijving, beeld rechts, video, en "Where it started" toont de huidige website.
+- Footnote staat als tweede in Selected work, na Expert. Dezelfde interface: titel, korte beschrijving, beeld rechts, video, en "Where it started" toont de huidige website.
 - Beelden in `img/footnote/`, plus `img/projects/footnote_a.webp` en `footnote_b.webp`, `img/loops/footnote.mp4/.webm/.webp` en `img/og/og-footnote.jpg`.
-- `kubo.html`: "Next project" gaat nu naar Footnote; Footnote gaat door naar Expert.
+- "Next project" volgt de volgorde van de lijst: Expert → Footnote → MoodStream → Energy Check → Kubo → Expert. Daarvoor zijn `expert.html` en `footnote.html` aangepast.
 - `css/style.css`: de Selected work-lijst heeft ruimte voor vijf titels (een stap extra scrollen).
 - `js/scripts.js`: Footnote telt mee als case (paginaovergang, menu).
 - De splash en het menu zeggen nu "5 cases, 4 studies"; `sitemap.xml` heeft de nieuwe pagina.
