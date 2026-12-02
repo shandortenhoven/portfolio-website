@@ -523,7 +523,7 @@ figcaption{font-size:14px}
   .gus-dog,.gus.up .gus-dog,.gus-tag,.gus.talk .gus-tag{transition:none}
   .gus.up .gus-dog img,.gus.boop .gus-dog img{animation:none}
 }
-/* ---------- selected work as an index: four titles that stay put, one stage that changes ---------- */
+/* ---------- selected work as an index: five titles that stay put, one stage that changes ---------- */
 .work{position:relative;--fold:75vh;--step:70vh;--stageGap:clamp(20px,3.4vh,40px)}
 .w-lab{font-size:13px;font-weight:560;color:var(--muted);letter-spacing:.02em}
 .w-t{font-weight:780;line-height:.94;letter-spacing:-.035em;white-space:nowrap}
@@ -535,22 +535,22 @@ figcaption{font-size:14px}
 .w-d .ln{margin-top:6px}
 .w-proj .shot{display:block;aspect-ratio:16/10}
 @media (min-width:861px){
-  .work{height:calc(100svh + var(--fold) + 3 * var(--step) + 35vh)}
+  .work{height:calc(100svh + var(--fold) + 4 * var(--step) + 35vh)}
   .w-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bone)}
   /* the list and the stage form one group, centred in the screen, so the space is shared out evenly */
-  .w-in{position:absolute;inset:0;padding:calc(var(--navh) + env(safe-area-inset-top,0px) + clamp(20px,4vh,44px)) var(--m) clamp(24px,5vh,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);grid-template-rows:repeat(6,auto);align-content:center}
+  .w-in{position:absolute;inset:0;padding:calc(var(--navh) + env(safe-area-inset-top,0px) + clamp(20px,4vh,44px)) var(--m) clamp(24px,5vh,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);grid-template-rows:repeat(7,auto);align-content:center}
   .w-lab{grid-column:1/6;grid-row:1;margin-bottom:clamp(10px,2vh,22px)}
   .w-proj{display:contents}
   .w-t{grid-column:1/6;font-size:clamp(34px,min(4.1vw,8.2vh),78px);font-stretch:75%;color:#767B82;transition:font-stretch .7s var(--out),color .35s}
-  .w-proj:nth-of-type(1) .w-t{grid-row:2}.w-proj:nth-of-type(2) .w-t{grid-row:3}.w-proj:nth-of-type(3) .w-t{grid-row:4}.w-proj:nth-of-type(4) .w-t{grid-row:5}
+  .w-proj:nth-of-type(1) .w-t{grid-row:2}.w-proj:nth-of-type(2) .w-t{grid-row:3}.w-proj:nth-of-type(3) .w-t{grid-row:4}.w-proj:nth-of-type(4) .w-t{grid-row:5}.w-proj:nth-of-type(5) .w-t{grid-row:6}
   .w-t a{padding-block:.06em}
   .w-proj.on .w-t,.w-t a:hover{font-stretch:125%;color:var(--ink)}
   /* the details sit right under the list and rise out of their own slot */
-  .w-d{grid-column:1/5;grid-row:6;align-self:start;margin-top:clamp(18px,3.4vh,36px);clip-path:inset(0 0 100% 0);transition:clip-path .35s var(--io)}
+  .w-d{grid-column:1/5;grid-row:7;align-self:start;margin-top:clamp(18px,3.4vh,36px);clip-path:inset(0 0 100% 0);transition:clip-path .35s var(--io)}
   .w-proj.on .w-d{clip-path:inset(0);transition:clip-path .6s var(--out) .12s}
   .w-d>*{transform:translateY(24px);transition:transform .35s var(--io)}
   .w-proj.on .w-d>*{transform:none;transition:transform .7s var(--out) .12s}
-  /* the stage: all four images in one place; the new one is revealed from the bottom edge over the last.
+  /* the stage: all five images in one place; the new one is revealed from the bottom edge over the last.
      It is laid over the right-hand columns of the group without stretching the list's rows. */
   .w-proj .shot{position:absolute;grid-column:6/13;grid-row:1/-1;right:0;top:50%;translate:0 -50%;width:min(100%,calc((100svh - var(--navh) - 96px) * 1.6));aspect-ratio:16/10;clip-path:inset(100% 0 0 0);z-index:1;transition:clip-path .85s var(--io)}
   .w-proj.was .shot{clip-path:inset(0);transition:none}
@@ -558,10 +558,10 @@ figcaption{font-size:14px}
   .w-proj .shot .over{transform:scale(1.05);transition:clip-path .8s var(--io),transform 1.2s var(--out)}
   .w-proj.on .shot .over{transform:none}
   /* tall windows: the list and its details share the top, the stage takes the full width below */
-  .work.tall .w-in{grid-template-rows:repeat(6,auto);align-content:center}
+  .work.tall .w-in{grid-template-rows:repeat(7,auto);align-content:center}
   .work.tall .w-t{grid-column:1/8;font-size:clamp(34px,min(5.6vw,6.4vh),84px)}
-  .work.tall .w-d{grid-column:8/13;grid-row:2/6;align-self:end;margin-top:0}
-  .work.tall .w-proj .shot{position:relative;grid-column:1/-1;grid-row:6;top:auto;right:auto;translate:none;justify-self:start;width:min(100%,calc(var(--stage,60vh) * 1.6));margin-top:var(--stageGap)}
+  .work.tall .w-d{grid-column:8/13;grid-row:2/7;align-self:end;margin-top:0}
+  .work.tall .w-proj .shot{position:relative;grid-column:1/-1;grid-row:7;top:auto;right:auto;translate:none;justify-self:start;width:min(100%,calc(var(--stage,60vh) * 1.6));margin-top:var(--stageGap)}
 }
 @media (max-width:860px){
   /* phones: the projects simply follow each other; each image is revealed from its bottom edge as it arrives */

@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://shandortenhoven.github.io/portfolio-website/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="css/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261115">
+<link rel="stylesheet" href="css/style.css?v=20261202">
 <script>
 /* entered without a page transition? then the cover does its own compress-and-reveal */
 document.documentElement.classList.add('no-vt');
@@ -30,7 +30,7 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
     <p class="who"><b>UX/UI and product designer</b> with a background in fashion and nearly ten years in hospitality.</p>
     <p class="ask">Where would you like to start?</p>
     <ul class="index" aria-label="Start here">
-      <li><a href="#work" data-go="work" data-hint="work"><span class="lbl">See the work</span><span class="hint">4 cases, 4 studies</span></a></li>
+      <li><a href="#work" data-go="work" data-hint="work"><span class="lbl">See the work</span><span class="hint">5 cases, 4 studies</span></a></li>
       <li><a href="#about" data-go="about" data-hint="about"><span class="lbl">About me</span><span class="hint">Background and skills</span></a></li>
       <li><a href="#contact" data-go="contact" data-hint="contact"><span class="lbl">Get in touch</span><span class="hint">Email, LinkedIn, CV</span></a></li>
     </ul>
@@ -87,6 +87,11 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
     <div class="w-d"><p class="kind">Mobile concept</p><p class="one">A calm place for important documents you rarely need, until you suddenly do.</p><dl><dt>My role</dt><dd>Information architecture and mobile UI</dd></dl><a class="ln" href="kubo.html">Read the case<span class="sr"> study: Kubo</span></a></div>
     <div class="shot reveal" id="pl-kubo" style="--pc:#1E3FB4"><a class="shotlink" href="kubo.html" tabindex="-1" aria-hidden="true"></a><video class="over" muted loop playsinline preload="none" poster="img/loops/kubo.webp" data-src="img/loops/kubo" aria-hidden="true"></video></div>
   </article>
+  <article class="w-proj" id="footnote" aria-labelledby="t-footnote">
+    <h3 class="w-t" id="t-footnote"><a href="footnote.html">Footnote</a></h3>
+    <div class="w-d"><p class="kind">Brand identity, ongoing</p><p class="one">A new identity and homepage for a coffee bar in Amsterdam, built on the idea already in its name.</p><dl><dt>My role</dt><dd>Research, brand strategy, identity and web design</dd></dl><a class="ln" href="footnote.html">Read the case<span class="sr"> study: Footnote Coffee</span></a></div>
+    <div class="shot reveal" id="pl-footnote" style="--pc:#143E56"><a class="shotlink" href="footnote.html" tabindex="-1" aria-hidden="true"></a><img class="under" src="img/projects/footnote_b.webp" alt="" loading="lazy" decoding="async"><video class="over" muted loop playsinline preload="none" poster="img/loops/footnote.webp" data-src="img/loops/footnote" aria-hidden="true"></video><span class="tag" aria-hidden="true">The current website</span><button class="cmp" type="button" aria-pressed="false" data-on="Back to the new design" data-off="Where it started">Where it started<span class="sr">: the current website, Footnote Coffee</span></button></div>
+  </article>
 </div></div>
 </section>
 
@@ -132,14 +137,14 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
 <script>
 /* returning from a case: its cover flies back into the panel, if that panel is on screen */
 addEventListener('pagereveal',e=>{ if(!e.viewTransition||!window.navigation||!navigation.activation)return;
-  const from=(navigation.activation.from&&navigation.activation.from.url)||''; const m=from.match(/(moodstream|energycheck|kubo|expert)[.]html/); if(!m)return;
-  const k={moodstream:'mood',energycheck:'energy',kubo:'kubo',expert:'expert'}[m[1]], s=document.getElementById('pl-'+k), t=document.getElementById('t-'+k); if(!s)return;
+  const from=(navigation.activation.from&&navigation.activation.from.url)||''; const m=from.match(/(moodstream|energycheck|kubo|expert|footnote)[.]html/); if(!m)return;
+  const k={moodstream:'mood',energycheck:'energy',kubo:'kubo',expert:'expert',footnote:'footnote'}[m[1]], s=document.getElementById('pl-'+k), t=document.getElementById('t-'+k); if(!s)return;
   document.querySelectorAll('.w-proj').forEach(p=>p.classList.toggle('on',p.id===k)); s.style.transition='none'; window.__wFrom=k;
   const r=s.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
   s.style.viewTransitionName='cover-'+k; if(t)t.style.viewTransitionName='title-'+k;
   e.viewTransition.finished.finally(()=>{ s.style.viewTransitionName=''; if(t)t.style.viewTransitionName=''; s.style.transition=''; });
 });
 </script>
-<script src="js/scripts.js?v=20261115" defer></script>
+<script src="js/scripts.js?v=20261202" defer></script>
 </body>
 </html>

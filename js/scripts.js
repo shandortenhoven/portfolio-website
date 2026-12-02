@@ -52,7 +52,7 @@ $$('.cr,.stmt,.portrait-rv,.contact,.rise').forEach(el => seen.observe(el));
 $$('video[data-loop]').forEach(v => { if(reduce){ v.removeAttribute('autoplay'); v.controls = true; v.pause(); } else { v.play().catch(()=>{ v.controls = true; }); } });
 
 /* ---------- page transitions: name only the elements that should travel ---------- */
-const KEYMAP = {'moodstream.html':'mood','energycheck.html':'energy','kubo.html':'kubo','expert.html':'expert'};
+const KEYMAP = {'moodstream.html':'mood','energycheck.html':'energy','kubo.html':'kubo','expert.html':'expert','footnote.html':'footnote'};
 const keyOf = u => { try{ return KEYMAP[new URL(u,location.href).pathname.split('/').pop()] || null; }catch(e){ return null; } };
 const vtn = (el,n) => { if(el) el.style.viewTransitionName = n; };
 addEventListener('pageswap', e => {
@@ -69,10 +69,10 @@ addEventListener('pageswap', e => {
 (() => {
   const row=nav && nav.querySelector('.row'), links=nav ? [...nav.querySelectorAll('nav a')] : [];
   if(!row || !links.length) return;
-  const HINT={work:'4 cases, 4 studies',about:'Background and skills',cv:'PDF',contact:'Email, LinkedIn'};
+  const HINT={work:'5 cases, 4 studies',about:'Background and skills',cv:'PDF',contact:'Email, LinkedIn'};
   const kindOf=a=>/cv/i.test(a.textContent)?'cv':(a.dataset.sec||(a.getAttribute('href').split('#')[1])||'').toLowerCase();
   const page=location.pathname.split('/').pop();
-  const isCase=/^(moodstream|expert|energycheck|kubo)\.html$/.test(page);
+  const isCase=/^(moodstream|expert|energycheck|kubo|footnote)\.html$/.test(page);
   const btn=document.createElement('button'); btn.className='mbtn'; btn.type='button'; btn.textContent='Menu';
   btn.setAttribute('aria-haspopup','dialog'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mnav');
   row.appendChild(btn);
@@ -210,7 +210,7 @@ if(isHome){
   $$('.nav a[data-sec]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); glide(target(a.dataset.sec),900); history.replaceState(null,'','#'+a.dataset.sec); }));
   $('.nav .name').addEventListener('click',e=>{ e.preventDefault(); glide(0,900); history.replaceState(null,'',location.pathname); });
 
-  /* selected work: scrolling walks through the four projects; pointing at a title or tabbing to it shows that one */
+  /* selected work: scrolling walks through the five projects; pointing at a title or tabbing to it shows that one */
   const wProj=$$('.w-proj'), wide=()=>innerWidth>860;
   let wT=null;
   const wShots=wProj.map(a=>a.querySelector('.shot')), wCur=()=>Math.max(0,wProj.findIndex(a=>a.classList.contains('on')));
