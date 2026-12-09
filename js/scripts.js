@@ -289,7 +289,7 @@ if(isHome){
     if(h==='work'&&!reduce){ let j=0; const step=()=>{ bigSh.style.backgroundImage=`url(${FILL[j%FILL.length]})`; j++; }; big.classList.add('fill'); step(); fillT=setInterval(step,650); } }
   if(fine) $$('.index a').forEach(a=>{ a.addEventListener('pointerenter',()=>{ if(scrollY<4) hint(a.dataset.hint); }); a.addEventListener('pointerleave',()=>hint('')); a.addEventListener('focus',()=>hint(a.dataset.hint)); a.addEventListener('blur',()=>hint('')); });
 
-  const clock=$('#clock'); const tick=()=>{ clock.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}); }; tick(); setInterval(tick,30000);
+  const clock=$('#clock'); if(clock){ const tick=()=>{ clock.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}); }; tick(); setInterval(tick,30000); }
 
   function glide(to,ms=900){ if(reduce){ scrollTo(0,to); return; } const from=scrollY, t0=performance.now(); const st=t=>{ const k=clamp((t-t0)/ms,0,1); scrollTo(0,lerp(from,to,eio(k))); if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
   const target = s => s==='work' ? (reduce ? stack.offsetTop : foldEnd()) : $('#'+s).offsetTop-(nav.offsetHeight||60)-40;
@@ -334,7 +334,7 @@ if(isHome){
   const wIn=$('.w-in'), wLab=$('.w-lab'), wLast=wProj[wProj.length-1].querySelector('.w-t');
   const wFit=()=>{ const W=innerWidth, H=innerHeight, tall=wide() && (H-400)*1.6 > W*.62; stack.classList.toggle('tall',tall);
     if(!tall) return; const cs=getComputedStyle(wIn), gap=parseFloat(getComputedStyle(stack).getPropertyValue('--stageGap'))||30;
-    const list=wLast.getBoundingClientRect().bottom-wLab.getBoundingClientRect().top;
+    const list=wLast.getBoundingClientRect().bottom-wProj[0].querySelector('.w-t').getBoundingClientRect().top;
     stack.style.setProperty('--stage', Math.max(240, H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-list-gap)+'px'); };
   wFit(); wInert(); addEventListener('resize',()=>{ wFit(); wInert(); });
   // phones: each project's image is revealed from its bottom edge when it scrolls in
