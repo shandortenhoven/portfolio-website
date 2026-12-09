@@ -1,0 +1,6 @@
+# keep Finder and editor leftovers off the public site
+.DS_Store
+* 2.*
+* 2
+LEESMIJ*.md
+*.zip
