@@ -191,17 +191,23 @@ if(isHome){
   const stack=$('#work'), inter=$('#inter'), v1=$('#v1'), v2=$('#v2');
   let VH=innerHeight, VW=innerWidth;
   const foldEnd = () => VH*.75, PIN = 0;        // the first 28% of the fold keeps the splash pinned
-  let bigW=0, navW=0;
+  let bigW=0, navW=0, bigX=20;
+  // Mona Sans at wght 800, wdth 100, measured from the font file: where the ink of S starts and R ends inside their boxes (em)
+  const INK={lsbS:.0277, advR:.732, rsbR:.0401};
   function layoutBig(force){
     if(introOn && !force) return;
     big.style.transform=''; bigSh.style.fontSize='100px';
-    const w100=bigSh.getBoundingClientRect().width, base=100*innerWidth*(innerWidth<700?1.0:1.04)/w100;
-    bigSh.style.fontSize=base+'px'; bigSh2.style.fontSize=base+'px';
+    // size by the ink, not the box: the S starts on the text column and the R ends on the right margin, at every width
+    const br=bigSh.getBoundingClientRect(), tn=bigSh.firstChild, rg=document.createRange();
+    rg.setStart(tn,tn.length-1); rg.setEnd(tn,tn.length);
+    const ink100=(rg.getBoundingClientRect().left-br.left)+100*(INK.advR-INK.rsbR-INK.lsbS);
+    const mm=parseFloat(getComputedStyle(pIn).paddingLeft)||20, base=100*(innerWidth-2*mm)/ink100;
+    bigSh.style.fontSize=base+'px'; bigSh2.style.fontSize=base+'px'; bigX=mm-INK.lsbS*base;
     bigW=bigSh.getBoundingClientRect().width; navW=navTarget||navSh.getBoundingClientRect().width;
     if(reduce) placeStill();
   }
   // reduced motion: SHANDOR simply sits at the foot of the first screen, every time the layout is measured
-  function placeStill(){ const hh=bigSh.getBoundingClientRect().height, mm=parseFloat(getComputedStyle(pIn).paddingLeft)||20; big.style.transform=`translate(${innerWidth<700?mm:mm*.4}px,${innerHeight-hh*(innerWidth<700?.98:.72)}px)`; }
+  function placeStill(){ const hh=bigSh.getBoundingClientRect().height; big.style.transform=`translate(${bigX}px,${innerHeight-hh*(innerWidth<700?.98:.72)}px)`; }
   addEventListener('resize',()=>{ if(innerWidth!==VW){ VW=innerWidth; VH=innerHeight; } clearTimeout(window.__rz); window.__rz=setTimeout(layoutBig,150); });
   /* ---------- intro, once per session: a text box drawn as in Figma, SHANDOR typed into it,
      then option-dragged from its corner until it is the whole screen. The splash takes over from there. ---------- */
@@ -217,7 +223,7 @@ if(isHome){
     const gh=(G1-G0)*bh0*s0, padX=small?10:14, padY=small?9:12;
     const W=Math.round(tw+padX*2), H=Math.round(gh+padY*2), bx=Math.round((VWi-W)/2), by=Math.round((VHi-H)/2);
     const tx0=bx+padX, ty0=by+padY-G0*bh0*s0;
-    const mm=parseFloat(getComputedStyle(pIn).paddingLeft)||20, x1=small?mm:mm*.4, y1=VHi-bh0*(small?.98:.72);
+    const x1=bigX, y1=VHi-bh0*(small?.98:.72);
     big.style.transform=`translate(${tx0}px,${ty0}px) scale(${s0})`; big.style.clipPath='inset(0 100% 0 0)';
     const tn=bigSh.firstChild, rg=document.createRange(), br=bigSh.getBoundingClientRect(), edges=[];
     for(let i=1;i<=tn.length;i++){ rg.setStart(tn,0); rg.setEnd(tn,i); edges.push(clamp((rg.getBoundingClientRect().right-br.left)/br.width,0,1)); }
@@ -367,7 +373,7 @@ if(isHome){
         const eT=e;
         const bw=bigSh.offsetWidth||bigW, nw=navSh.offsetWidth||navW;
         const nb=navSh.getBoundingClientRect(), s=lerp(1,nw/bw,eT);
-        const mm=parseFloat(getComputedStyle(pIn).paddingLeft)||20, x0=innerWidth<700?mm:mm*.4;
+        const x0=bigX;
         const h=bigSh.offsetHeight;
         const y0=vh-h*(innerWidth<700?.98:.72), x1=nb.left, y1=nb.top+nb.height/2-(h*nw/bw)/2;
         const ty=lerp(y0,y1,eT); big._s=s; big.style.transform=`translate(${lerp(x0,x1,eT)}px,${ty}px) scale(${s})`;
