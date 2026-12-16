@@ -1,5 +1,4 @@
-/* Shandor ten Hoven, portfolio. One script for every page; each part only runs where its elements exist.
-   Motion language: compress, stretch, reveal. Transforms and masks only, no fades. */
+
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +8,7 @@ const eio = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 const isHome = !!$('#splash');
 const nav = $('#nav'), navSh = $('#navSh');
 
-/* ---------- SHANDOR wears several typefaces (all sans), each fitted to the same width ---------- */
+/* nav name fonts */
 const FONTS=[['Mona Sans',800,'normal'],['Doto',900,'normal'],['Silkscreen',700,'normal'],['Syne',800,'normal'],['Unbounded',900,'normal'],['Sixtyfour',400,'normal'],['Major Mono Display',400,'normal'],['Monoton',400,'normal']];
 const shbox=$('#shbox'); let navFont=0, navTarget=0;
 function fitFont(el,f,targetW,base){ el.style.fontFamily=`'${f[0]}','Mona Sans',sans-serif`; el.style.fontWeight=f[1]; el.style.fontSize=base+'px'; const w=el.getBoundingClientRect().width||1; el.style.fontSize=(base*targetW/w)+'px'; }
@@ -17,24 +16,22 @@ function measureNav(){ navSh.style.fontFamily=''; navSh.style.fontWeight=''; nav
 function setNavFont(i){ if(i===navFont) return; navFont=i; fitFont(navSh,FONTS[i],navTarget,20); }
 const fontsReady=document.fonts?Promise.race([Promise.all([document.fonts.ready,...FONTS.map(f=>document.fonts.load(`${f[2]} ${f[1]} 100px "${f[0]}"`,'SHANDOR').catch(()=>null))]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 fontsReady.then(measureNav); addEventListener('resize',()=>setTimeout(measureNav,160));
-/* while you scroll it changes face every so often; when you stop it settles on the chapter's face */
+
 const SIG={work:1,background:5,about:2,contact:4,case:1};
 let travelled=0, lastY=scrollY, idleT=null, secNow=isHome?'work':'case';
 addEventListener('scroll',()=>{ const dy=Math.abs(scrollY-lastY); lastY=scrollY; if(reduce||!nav.classList.contains('landed')) return;
   travelled+=dy; if(travelled>170){ travelled=0; setNavFont((navFont+1)%FONTS.length); }
   clearTimeout(idleT); idleT=setTimeout(()=>setNavFont(SIG[secNow]??0),320); },{passive:true});
 
-/* hover reveals only respond to a moving mouse, not to a resting cursor that content scrolls under */
 const root=document.documentElement;
 addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') root.classList.add('hv-ok'); },{passive:true});
 addEventListener('wheel',()=>root.classList.remove('hv-ok'),{passive:true});
 
-/* "Where it started": a deliberate switch on a project image */
 document.addEventListener('click',e=>{ const b=e.target.closest('.cmp'); if(!b) return; e.preventDefault();
   const shot=b.closest('.shot'), on=!shot.classList.contains('show'); shot.classList.toggle('show',on);
   b.setAttribute('aria-pressed',String(on)); b.firstChild.textContent=on?b.dataset.on:b.dataset.off;
   const v=shot.querySelector('video.over'); if(v){ if(on) v.pause(); else document.dispatchEvent(new Event('loops:sync')); } });
-/* long images open in a full-screen viewer instead of scrolling inside a small frame */
+
 let lb=null;
 document.addEventListener('click',e=>{ const b=e.target.closest('.fullbtn'); if(!b) return;
   if(!lb){ lb=document.createElement('dialog'); lb.className='lb'; lb.setAttribute('aria-label','Full image');
@@ -44,14 +41,14 @@ document.addEventListener('click',e=>{ const b=e.target.closest('.fullbtn'); if(
     lb.addEventListener('close',()=>{ if(lb._from) lb._from.focus(); }); }
   const img=lb.querySelector('img'); img.src=b.dataset.full; img.alt=b.dataset.alt||''; lb._from=b; lb.showModal(); lb.scrollTop=0; lb.querySelector('.x').focus(); });
 
-/* ---------- small shared things ---------- */
+/* shared */
 const copyBtn = $('#copy');
 if(copyBtn) copyBtn.addEventListener('click', async()=>{ try{ await navigator.clipboard.writeText('shandortenhoven@gmail.com'); }catch(e){} copyBtn.classList.add('done'); $('#copyStatus').textContent='Email address copied'; setTimeout(()=>{ copyBtn.classList.remove('done'); $('#copyStatus').textContent=''; },2200); });
 const seen = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in','on'); seen.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'});
 $$('.cr,.stmt,.portrait-rv,.contact,.rise').forEach(el => seen.observe(el));
 $$('video[data-loop]').forEach(v => { if(reduce){ v.removeAttribute('autoplay'); v.controls = true; v.pause(); } else { v.play().catch(()=>{ v.controls = true; }); } });
 
-/* ---------- page transitions: name only the elements that should travel ---------- */
+/* page transitions */
 const KEYMAP = {'moodstream.html':'mood','energycheck.html':'energy','kubo.html':'kubo','expert.html':'expert','footnote.html':'footnote'};
 const keyOf = u => { try{ return KEYMAP[new URL(u,location.href).pathname.split('/').pop()] || null; }catch(e){ return null; } };
 const vtn = (el,n) => { if(el) el.style.viewTransitionName = n; };
@@ -65,7 +62,7 @@ addEventListener('pageswap', e => {
   const nn = $('#nextName'); if(k && nn && nn.dataset.key===k){ vtn($('#nextImg'),'cover-'+k); vtn(nn,'title-'+k); }
 });
 
-/* ---------- phones: the editorial menu, built from the bar's own links so there is one source ---------- */
+/* phones */
 (() => {
   const row=nav && nav.querySelector('.row'), links=nav ? [...nav.querySelectorAll('nav a')] : [];
   if(!row || !links.length) return;
@@ -83,19 +80,17 @@ addEventListener('pageswap', e => {
     <div class="mn-name" aria-hidden="true"><span>Shandor</span></div>`;
   document.body.appendChild(dlg);
   document.documentElement.classList.add('has-mnav');
-  const MENU_STYLE = 'drop';   // 'sheet' (full screen), 'drop' (pushes the page down) or 'pleats' (layered)
+  const MENU_STYLE = 'drop';
   const askedStyle = (location.search.match(/[?&]menu=(sheet|drop|pleats)/) || [])[1];
   const mStyle = askedStyle || MENU_STYLE;
   if (mStyle !== 'sheet') document.documentElement.dataset.menu = mStyle;
   if (mStyle === 'pleats') ['a','b'].forEach(c => { const d = document.createElement('div'); d.className = 'mn-ply ' + c; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); });
-  // drop: tapping the page that was pushed down closes the menu
   dlg.addEventListener('click', e => { if (mStyle === 'drop' && e.target === dlg && e.clientY > dlg.getBoundingClientRect().bottom) close(); });
   const mLinks=[...dlg.querySelectorAll('.mn-list a')], nameEl=dlg.querySelector('.mn-name span');
   const fitName=()=>{ nameEl.style.fontSize='100px'; const w=nameEl.getBoundingClientRect().width||1; nameEl.style.fontSize=(100*nameEl.parentElement.clientWidth/w)+'px'; };
   let busy=false;
   function open(){
     if(dlg.open) return;
-    // which part of the site you are in
     mLinks.forEach((m,i)=>{ const a=links[i], k=kindOf(a);
       const cur = a.getAttribute('aria-current')==='true' || (isCase && k==='work') || (page==='contact.html' && k==='contact');
       m.setAttribute('aria-current',String(!!cur)); });
@@ -110,12 +105,11 @@ addEventListener('pageswap', e => {
   btn.addEventListener('click',open);
   dlg.querySelector('.mn-x').addEventListener('click',()=>close());
   dlg.addEventListener('cancel',e=>{ e.preventDefault(); close(); });
-  // a menu link closes the menu first, then does exactly what the same link in the bar does
   mLinks.forEach((m,i)=>m.addEventListener('click',e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); close(()=>links[i].click()); }));
   addEventListener('resize',()=>{ if(innerWidth>860 && dlg.open){ dlg.classList.remove('on'); dlg.close(); document.documentElement.classList.remove('mn-open'); btn.setAttribute('aria-expanded','false'); } });
 })();
 
-/* ---------- Gus. Type "gus" anywhere, or find him in the colophon. Edit his lines here. ---------- */
+/* gus */
 const GUS = {
   src: 'img/gus/gus.svg',
   colophon: ['Hi, I’m Gus.', 'Boop.', 'Again?', 'Okay, back to supervising.'],
@@ -133,12 +127,11 @@ function gusBuild(){
 const gusUp = () => gus && gus.classList.contains('up');
 function gusSay(t){
   const tag=gus.querySelector('.gus-tag'); gus.classList.remove('talk','side','flip'); void gus.offsetWidth; tag.firstChild.textContent=t;
-  // his line sits left of his head; no room there, then to his right; no room there either, above him
   if(tag.getBoundingClientRect().left<8){ gus.classList.add('side'); if(tag.getBoundingClientRect().right>innerWidth-8){ gus.classList.remove('side'); gus.classList.add('flip'); } }
   gus.classList.add('talk');
 }
 function gusIdle(){ clearTimeout(gusT); if(gus && !gusStay) gusT=setTimeout(gusHide,9000); }
-/* on: a colophon line he climbs out of (otherwise the bottom edge of the screen) */
+
 function gusShow(lines,{stay=false,on=null}={}){
   if(!gus) gusBuild(); gusLines=lines; gusStep=0; gusStay=stay;
   if(gusUp()){ gusSay(lines[0]); gusIdle(); return; }
@@ -178,26 +171,23 @@ addEventListener('keydown',e=>{
   if(gusKeys.endsWith('g')) gusPreload();
   if(gusKeys!=='gus') return; gusKeys=''; gusFrom=null;
   if(gusStay && gusUp()){ gusBoop(); return; }
-  // if a colophon is on screen he climbs out of that line, otherwise out of the bottom edge
   const colo=$$('.colo').find(c=>{ const r=c.getBoundingClientRect(); return r.top>innerHeight*.35 && r.top<innerHeight-20; });
   gusShow(GUS.typed,{on:colo||null});
 });
 if($('[data-gus-home]')) setTimeout(()=>gusShow(GUS.lost,{stay:true}), reduce?0:700);
 console.log('%cHi, you found the console. Someone is hiding on every page of this site. Type “gus” to say hi.','font:600 13px/1.5 "Mona Sans",system-ui,sans-serif;color:#3657FF');
 
-/* =================== HOME =================== */
+/* home */
 if(isHome){
   const splash=$('#splash'), panel=$('#panel'), pIn=$('#pIn'), big=$('#big'), bigSh=$('#bigSh'), bigSh2=$('#bigSh2');
   const stack=$('#work'), inter=$('#inter'), v1=$('#v1'), v2=$('#v2');
   let VH=innerHeight, VW=innerWidth;
-  const foldEnd = () => VH*.75, PIN = 0;        // the first 28% of the fold keeps the splash pinned
+  const foldEnd = () => VH*.75, PIN = 0;
   let bigW=0, navW=0, bigX=20;
-  // Mona Sans at wght 800, wdth 100, measured from the font file: where the ink of S starts and R ends inside their boxes (em)
   const INK={lsbS:.0277, advR:.732, rsbR:.0401};
   function layoutBig(force){
     if(introOn && !force) return;
     big.style.transform=''; bigSh.style.fontSize='100px';
-    // size by the ink, not the box: the S starts on the text column and the R ends on the right margin, at every width
     const br=bigSh.getBoundingClientRect(), tn=bigSh.firstChild, rg=document.createRange();
     rg.setStart(tn,tn.length-1); rg.setEnd(tn,tn.length);
     const ink100=(rg.getBoundingClientRect().left-br.left)+100*(INK.advR-INK.rsbR-INK.lsbS);
@@ -206,19 +196,17 @@ if(isHome){
     bigW=bigSh.getBoundingClientRect().width; navW=navTarget||navSh.getBoundingClientRect().width;
     if(reduce) placeStill();
   }
-  // reduced motion: SHANDOR simply sits at the foot of the first screen, every time the layout is measured
   function placeStill(){ const hh=bigSh.getBoundingClientRect().height; big.style.transform=`translate(${bigX}px,${innerHeight-hh*(innerWidth<700?.98:.72)}px)`; }
   addEventListener('resize',()=>{ if(innerWidth!==VW){ VW=innerWidth; VH=innerHeight; } clearTimeout(window.__rz); window.__rz=setTimeout(layoutBig,150); });
-  /* ---------- intro, once per session: a text box drawn as in Figma, SHANDOR typed into it,
-     then option-dragged from its corner until it is the whole screen. The splash takes over from there. ---------- */
+  /* intro */
   var introOn=root.classList.contains('intro');
-  if(introOn) window.__introStarted=true;   // tells the failsafe in the <head> that this script has taken over
+  if(introOn) window.__introStarted=true;
   function introSkip(){ introOn=false; root.classList.remove('intro'); panel.style.clipPath=''; }
   function runIntro(){
     try{ sessionStorage.setItem('intro-seen','1'); }catch(e){}
     const VWi=innerWidth, VHi=innerHeight, small=VWi<700;
-    layoutBig(true); big.style.willChange='auto';           // re-rastered at every scale, so SHANDOR stays sharp as it grows
-    const bw0=bigSh.offsetWidth, bh0=bigSh.offsetHeight, G0=.059, G1=.991;   // glyph top and bottom inside the line box
+    layoutBig(true); big.style.willChange='auto';
+    const bw0=bigSh.offsetWidth, bh0=bigSh.offsetHeight, G0=.059, G1=.991;
     const tw=clamp(VWi*(small?.5:.22), small?150:200, small?250:340), s0=tw/bw0;
     const gh=(G1-G0)*bh0*s0, padX=small?10:14, padY=small?9:12;
     const W=Math.round(tw+padX*2), H=Math.round(gh+padY*2), bx=Math.round((VWi-W)/2), by=Math.round((VHi-H)/2);
@@ -257,10 +245,9 @@ if(isHome){
         ui.dataset.s='grow';
         const k=eio((t-tGrow)/T.grow), w=lerp(W,VWi,k), h=lerp(H,VHi,k), x=(VWi-w)/2, y=(VHi-h)/2;
         box(x,y,w,h); pt(x+w,y+h,true);
-        const s=s0*Math.pow(1/s0,k);   // geometric, so the growth reads as even
+        const s=s0*Math.pow(1/s0,k);
         const tx=lerp(tx0,x1,k), ty=lerp(ty0,y1,k);
         big.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
-        // the frame crops SHANDOR the way the screen will: same edges, local units
         big.style.clipPath=`inset(${Math.max(0,(y-ty)/s)}px ${Math.max(0,bw0-(x+w-tx)/s)}px ${Math.max(0,bh0-(y+h-ty)/s)}px ${Math.max(0,(x-tx)/s)}px)`;
       }
       else return finish();
@@ -269,12 +256,10 @@ if(isHome){
     function finish(ev){
       if(done) return; done=true; cancelAnimationFrame(raf);
       const by=ev&&ev.type;
-      // a tap or click that skips the intro must not also open whatever is now under the pointer
       if(by==='pointerdown'||by==='touchstart'){ const eat=e=>{ e.preventDefault(); e.stopPropagation(); }; addEventListener('click',eat,{capture:true,once:true}); setTimeout(()=>removeEventListener('click',eat,true),700); }
       ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>removeEventListener(ev,finish,true)); removeEventListener('resize',finish);
       ui.remove(); panel.style.clipPath='inset(0)'; big.style.clipPath=''; big.style.transform=`translate(${x1}px,${y1}px)`;
       nav.classList.add('onpanel'); root.classList.add('intro-out'); root.classList.remove('intro');
-      // the bar has slid in: the scroll choreography takes over (at once if the visitor is already scrolling)
       const hand=()=>{ big.style.willChange=''; introOn=false; };
       if(by==='wheel'||by==='touchstart') hand(); else setTimeout(hand,760);
     }
@@ -287,8 +272,6 @@ if(isHome){
       .then(()=>{ if(!introOn) return; if(scrollY>2||!monaOk()) return introSkip(); try{ runIntro(); }catch(e){ introSkip(); } });
   }
 
-
-  /* rewards for curiosity on the three routes (desktop) */
   const FILL=$$('#work .shot .over').map(i=>i.getAttribute('poster')||i.getAttribute('src')); let fillT=null;
   function hint(h){ splash.dataset.hint=h||''; clearInterval(fillT); big.classList.remove('fill'); bigSh.style.backgroundImage='';
     if(h==='contact'){ bigSh.style.setProperty('--g',220); bigSh2.style.setProperty('--g',220); } else { bigSh.style.removeProperty('--g'); bigSh2.style.removeProperty('--g'); }
@@ -303,7 +286,6 @@ if(isHome){
   $$('.nav a[data-sec]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); glide(target(a.dataset.sec),900); history.replaceState(null,'','#'+a.dataset.sec); }));
   $('.nav .name').addEventListener('click',e=>{ e.preventDefault(); glide(0,900); history.replaceState(null,'',location.pathname); });
 
-  /* selected work: scrolling walks through the five projects; pointing at a title or tabbing to it shows that one */
   const wProj=$$('.w-proj'), wide=()=>innerWidth>860;
   let wT=null;
   const wShots=wProj.map(a=>a.querySelector('.shot')), wCur=()=>Math.max(0,wProj.findIndex(a=>a.classList.contains('on')));
@@ -314,8 +296,7 @@ if(isHome){
     wInert(); clearTimeout(wT); wT=setTimeout(()=>prev&&prev.classList.remove('was'), reduce?0:900);
     const nv=wVids[i]; if(nv && canLoop){ try{ nv.currentTime=0; }catch(e){} } syncLoops();
   }
-  /* project loops: on a wide screen only the project on stage plays; on a phone, whatever is on screen.
-     Reduced motion or data saver: the still frame stays. */
+  
   const wVids=wProj.map(a=>a.querySelector('video.over'));
   const canLoop=!reduce && !(navigator.connection && navigator.connection.saveData);
   let workSeen=false; const vSeen=new Set();
@@ -334,16 +315,14 @@ if(isHome){
   const wInert=()=>{ const c=wCur(); wShots.forEach((s,j)=>{ s.inert = wide() && j!==c; }); };
   const wStep=()=>innerHeight*.7;
   const scrollIdx=()=>{ if(!wide()) return -1; const y=scrollY-stack.offsetTop-(reduce?0:foldEnd()); return y<-innerHeight*.5?-1:clamp(Math.floor(y/wStep()),0,wProj.length-1); };
-  let wScroll=null, wHold=false;   // coming back from a case keeps that case on stage until you scroll yourself
-  wProj.forEach((a,i)=>{ const t=a.querySelector('.w-t a'); if(fine) t.addEventListener('pointermove',e=>{ if(e.movementX||e.movementY) setWork(i); }); /* a cursor merely resting there after a page load doesn't count */ a.addEventListener('focusin',()=>setWork(i)); });
-  // a tall window gets the stacked composition: it gives the image more room than a column beside the list would
+  let wScroll=null, wHold=false;
+  wProj.forEach((a,i)=>{ const t=a.querySelector('.w-t a'); if(fine) t.addEventListener('pointermove',e=>{ if(e.movementX||e.movementY) setWork(i); });  a.addEventListener('focusin',()=>setWork(i)); });
   const wIn=$('.w-in'), wLab=$('.w-lab'), wLast=wProj[wProj.length-1].querySelector('.w-t');
   const wFit=()=>{ const W=innerWidth, H=innerHeight, tall=wide() && (H-400)*1.6 > W*.62; stack.classList.toggle('tall',tall);
     if(!tall) return; const cs=getComputedStyle(wIn), gap=parseFloat(getComputedStyle(stack).getPropertyValue('--stageGap'))||30;
     const list=wLast.getBoundingClientRect().bottom-wProj[0].querySelector('.w-t').getBoundingClientRect().top;
     stack.style.setProperty('--stage', Math.max(240, H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-list-gap)+'px'); };
   wFit(); wInert(); addEventListener('resize',()=>{ wFit(); wInert(); });
-  // phones: each project's image is revealed from its bottom edge when it scrolls in
   const wSeen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); wSeen.unobserve(e.target); } }),{rootMargin:'0px 0px -15% 0px'});
   wProj.forEach(a=>wSeen.observe(a));
 
@@ -360,15 +339,12 @@ if(isHome){
     const vh=innerHeight, y=scrollY, k=reduce?1:clamp(y/foldEnd(),0,1);
     if(!reduce){
       const e=1-Math.pow(1-k,2);
-      // a hover reward (e.g. project images inside the letters) never travels along: scrolling clears it
       if(k>0.003&&splash.dataset.hint) hint('');
-      // 2. reveal: the grey surface's bottom edge rises, the first project is already underneath
       const r=clamp((k-PIN)/(1-PIN),0,1), eE=1-Math.pow(1-r,3);
       const nh=nav.offsetHeight||60, edge=vh*(1-eE);
       panel.style.clipPath=`inset(${nh}px 0 ${eE*100}% 0)`; pIn.style.transform=`translateY(${-eE*30}vh)`;
       nav.classList.toggle('onpanel', edge>nh+1);
       splash.style.visibility=k>=1?'hidden':'visible'; panel.inert=k>.05;
-      // 3. SHANDOR travels into the nav; its colour splits exactly at the surface's edge
       if(bigW&&k<1){
         const eT=e;
         const bw=bigSh.offsetWidth||bigW, nw=navSh.offsetWidth||navW;
@@ -395,10 +371,9 @@ if(isHome){
   requestAnimationFrame(loop);
 }
 
-/* =================== CASE PAGES =================== */
+/* case pages */
 else {
   nav.classList.add('landed','solid');
-  // before | after: you decide where the seam sits
   $$('.ba .fig').forEach(fig=>{
     const range=fig.querySelector('.cmpr'), set=v=>{ fig.style.setProperty('--x',v+'%'); range.value=Math.round(v); };
     range.addEventListener('input',()=>{ fig.classList.add('live'); set(+range.value); });
@@ -409,8 +384,8 @@ else {
 }
 })();
 
-/* =================== STUDIES INDEX (home) =================== */
-/* pointing at a row, or tabbing to it, stretches its title and moves the picture beside it; the first one is out when the list scrolls in */
+/* studies index */
+
 (() => {
   const sec=document.getElementById('studies'); if(!sec) return;
   const list=sec.querySelector('.s-list'), rows=[...sec.querySelectorAll('.s-row')], pv=sec.querySelector('.s-pv'), imgs=pv?[...pv.querySelectorAll('img,video')]:[];
@@ -430,8 +405,8 @@ else {
   addEventListener('resize',place); place();
 })();
 
-/* =================== GUS AT THE DOOR =================== */
-/* Shows up once you are past the first screen, steps aside near the footer, and says hi once per visit. */
+/* gus card */
+
 (() => {
   const MAIL = 'shandortenhoven@gmail.com';
   const LINES = { peek: 'Hi, I’m Gus.', name: 'Gus · head of supervision', msg: 'Hi, I’m Gus. Like what my dad made?', cta: 'Get in touch' };
@@ -474,21 +449,18 @@ else {
   x.addEventListener('click', () => close());
   addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) close(); });
   document.addEventListener('pointerdown', e => { if (!card.hidden && !wrap.contains(e.target)) close(false); });
-  // one short hello per visit, once someone has spent a little time with the work
   if (!store('gus-said-hi')) setTimeout(function hello() {
     if (!past || nearFoot || !card.hidden || document.documentElement.classList.contains('mn-open')) { peekT = setTimeout(hello, 4000); return; }
     store('gus-said-hi', '1'); peek.classList.add('on'); peekT = setTimeout(() => peek.classList.remove('on'), 6000);
   }, 15000);
 })();
 
-/* =================== DESKTOP BAR =================== */
+/* desktop bar */
 (() => {
   const nav = document.getElementById('nav'); if (!nav) return;
   const list = nav.querySelector('nav'), links = [...nav.querySelectorAll('nav a')];
-  // CV says it downloads
   const cv = nav.querySelector('nav a[download]');
   if (cv && !cv.querySelector('.dl')) { cv.insertAdjacentHTML('beforeend', '<span class="dl" aria-hidden="true">↓</span>'); cv.setAttribute('aria-label', 'Download CV (PDF)'); }
-  // one line that slides under the part of the site you are in, and previews where a link goes
   const ind = document.createElement('span'); ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); list.appendChild(ind);
   const isCase = !!document.getElementById('caseTitle');
   const lastLink = links[links.length - 1];
@@ -510,11 +482,9 @@ else {
   addEventListener('resize', () => { shown = null; place(); });
   document.fonts && document.fonts.ready.then(() => { shown = null; place(); });
   place();
-  // case and study pages: the title takes the middle of the bar once it has scrolled away, with a reading line along the bottom
   const title = document.getElementById('caseTitle'), role = nav.querySelector('.role');
   if (title && role) {
     const kind = (document.querySelector('.c-meta .muted') || {}).textContent || '';
-    // built from text nodes, so a title can never be read as markup
     const mk = (cls, txt) => { const el = document.createElement('span'); el.className = cls; el.textContent = txt; return el; };
     const rA = mk('r-a', role.textContent.trim()), rB = mk('r-b', title.textContent.trim());
     if (kind) rB.appendChild(mk('k', ' · ' + kind.replace(/^Study · /, '')));

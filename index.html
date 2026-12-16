@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* intro: once per session, never with reduced motion, a deep link or a visit from another page of this site. ?intro=1 forces it */
+<script>
 (function(){var d=document.documentElement;try{var q=location.search,r=document.referrer,same=false;try{same=!!r&&new URL(r).host===location.host}catch(e){}
 if(/[?&]intro=0/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(/[?&]intro=1/.test(q)||(!sessionStorage.getItem('intro-seen')&&!location.hash&&!same)){d.classList.add('intro');setTimeout(function(){if(!window.__introStarted)d.classList.remove('intro')},3500)}}catch(e){}})();</script>
@@ -20,9 +20,9 @@ if(/[?&]intro=1/.test(q)||(!sessionStorage.getItem('intro-seen')&&!location.hash
 <meta property="og:url" content="https://shandortenhoven.github.io/portfolio-website/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="css/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261209">
+<link rel="stylesheet" href="css/style.css?v=20261216">
 <script>
-/* entered without a page transition? then the cover does its own compress-and-reveal */
+
 document.documentElement.classList.add('no-vt');
 addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement.classList.remove('no-vt'); });
 </script>
@@ -40,7 +40,7 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
     </ul>
     <div class="reward" aria-hidden="true">
       <ul class="words">
-        <li style="--i:0"><span>Fashion<small>Proportion, colour, detail</small></span></li>
+        <li style="--i:0"><span>Fashion<small>Proportion and detail</small></span></li>
         <li style="--i:1"><span>Hospitality<small>Nearly ten years, part of it leading teams</small></span></li>
         <li style="--i:2"><span>Amsterdam<small>to Melbourne and back</small></span></li>
         <li style="--i:3"><span>People<small>Reading the room</small></span></li>
@@ -92,7 +92,7 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
   </article>
   <article class="w-proj" id="kubo" aria-labelledby="t-kubo">
     <h3 class="w-t" id="t-kubo"><a href="kubo.html">Kubo</a></h3>
-    <div class="w-d"><p class="one">A calm place for important documents you rarely need, until you suddenly do.</p><dl><dt>Type</dt><dd>Mobile concept</dd><dt>My role</dt><dd>Information architecture and mobile UI</dd></dl><a class="ln" href="kubo.html">Read the case<span class="sr"> study: Kubo</span></a></div>
+    <div class="w-d"><p class="one">A calm place for important documents, built for the moment you need one fast.</p><dl><dt>Type</dt><dd>Mobile concept</dd><dt>My role</dt><dd>Information architecture and mobile UI</dd></dl><a class="ln" href="kubo.html">Read the case<span class="sr"> study: Kubo</span></a></div>
     <div class="shot reveal" id="pl-kubo" style="--pc:#1E3FB4"><a class="shotlink" href="kubo.html" tabindex="-1" aria-hidden="true"></a><video class="over" muted loop playsinline preload="none" poster="img/loops/kubo.webp" data-src="img/loops/kubo" aria-hidden="true"></video></div>
   </article>
 </div></div>
@@ -102,10 +102,10 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
   <div class="s-head"><h2 class="s-lab sr" id="studiesTitle">Studies</h2><p class="s-intro">Nobody asked me to make these. Shorter concepts for brands I'm a fan of, each starting with a small “what if?”. Not commissioned by or affiliated with the brands.</p></div>
   <div class="s-list">
     <ol>
-      <li class="s-row on" style="--pc:#ECE9E4"><a href="anatomy-of-japan.html"><span class="s-th" aria-hidden="true"><img src="img/studies/anatomy_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">Anatomy of Japan</h3><span class="s-d"><span class="kind">adidas CONFIRMED · app feature</span><span class="one">Hold one detail still and swap the shoe underneath.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
-      <li class="s-row" style="--pc:#14181C"><a href="film-twin.html"><span class="s-th" aria-hidden="true"><img src="img/studies/filmtwin_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">Film Twin</h3><span class="s-d"><span class="kind">Letterboxd · onboarding</span><span class="one">Two minutes that turn an empty profile into a portrait of your taste.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
-      <li class="s-row" style="--pc:#EDC8BA"><a href="aesop.html"><span class="s-th" aria-hidden="true"><img src="img/studies/aesop_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">Aesop</h3><span class="s-d"><span class="kind">Aesop · website redesign</span><span class="one">A home page that starts where the store does: at the sink.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
-      <li class="s-row" style="--pc:#E8E1D5"><a href="a-little-company.html"><span class="s-th" aria-hidden="true"><img src="img/studies/arhoj_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">A little company</h3><span class="s-d"><span class="kind">Studio Arhoj · webshop concept</span><span class="one">See how a Ghost works next to other Arhoj pieces before you choose the next one.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row on" style="--pc:#ECE9E4"><a href="anatomy-of-japan.html"><span class="s-th" aria-hidden="true"><img src="img/studies/anatomy_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">Anatomy of Japan</h3><span class="s-d"><span class="kind">adidas CONFIRMED app feature</span><span class="one">Hold one detail still and swap the shoe underneath.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row" style="--pc:#14181C"><a href="film-twin.html"><span class="s-th" aria-hidden="true"><img src="img/studies/filmtwin_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">Film Twin</h3><span class="s-d"><span class="kind">Letterboxd onboarding</span><span class="one">Two minutes that turn an empty profile into a portrait of your taste.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row" style="--pc:#EDC8BA"><a href="aesop.html"><span class="s-th" aria-hidden="true"><img src="img/studies/aesop_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">Aesop</h3><span class="s-d"><span class="kind">Aesop website redesign</span><span class="one">A home page that starts where the store does: at the sink.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
+      <li class="s-row" style="--pc:#E8E1D5"><a href="a-little-company.html"><span class="s-th" aria-hidden="true"><img src="img/studies/arhoj_pv.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span><h3 class="s-t">A little company</h3><span class="s-d"><span class="kind">Studio Arhoj webshop concept</span><span class="one">See how a Ghost works next to other Arhoj pieces before you choose the next one.</span></span><span class="s-ar" aria-hidden="true">→</span></a></li>
     </ol>
     <div class="s-pv" aria-hidden="true"><video class="on" muted loop playsinline preload="none" poster="img/studies/anatomy_pv.webp" data-src="img/studies/anatomy_pv" width="640" height="800"></video><video muted loop playsinline preload="none" poster="img/studies/filmtwin_pv.webp" data-src="img/studies/filmtwin_pv" width="640" height="800"></video><video muted loop playsinline preload="none" poster="img/studies/aesop_pv.webp" data-src="img/studies/aesop_pv" width="640" height="800"></video><video muted loop playsinline preload="none" poster="img/studies/arhoj_pv.webp" data-src="img/studies/arhoj_pv" width="640" height="800"></video></div>
   </div>
@@ -120,7 +120,7 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
   <div class="body">
     <h2 id="aboutTitle">A slightly unconventional route into design.</h2>
     <p class="now">I'm a product designer in Amsterdam, working across UX/UI and brand. I studied fashion, then spent nearly ten years in hospitality, the last few leading hotel and hostel teams in Amsterdam and Melbourne. I always missed the creative side, so I spent a year and a half retraining as a product designer alongside my full-time job.</p>
-    <p class="now">What I love about design is that a problem rarely has just one answer. Running teams taught me what a business needs beyond a beautiful product, and I like finding the creative opportunities within that. I'm now looking for a team that enjoys asking “what else could it be?” as much as I do.</p>
+    <p class="now">What I love about design is trying more than one answer to the same problem. Running teams taught me to design with a budget and a business in mind, and I like finding room for new ideas within that. I'm now looking for a team that enjoys asking “what else could it be?” as much as I do.</p>
     <dl class="skills">
       <div><dt>Research</dt><dd>User and stakeholder interviews, competitive research, affinity mapping, usability testing</dd></div>
       <div><dt>Design</dt><dd>User flows, information architecture, wireframes, prototyping, UI and visual design, brand identity</dd></div>
@@ -132,13 +132,13 @@ addEventListener('pagereveal',e=>{ if(e.viewTransition) document.documentElement
   <h2 id="contactTitle" aria-label="Get in touch"><span aria-hidden="true">Get in</span><br><span class="v" aria-hidden="true">touch.</span></h2>
   <div class="mailrow"><a href="mailto:shandortenhoven@gmail.com">shandortenhoven@gmail.com</a><button class="copy" id="copy" type="button"><span class="a">Copy address</span><span class="b" aria-hidden="true">Copied</span></button><span class="sr" id="copyStatus" role="status"></span></div>
   <p class="more"><a class="ln" href="https://www.linkedin.com/in/shandortenhoven" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a class="ln" href="files/CV-Shandor-ten-Hoven.pdf" download>Download CV (PDF)</a></p>
-  <div class="colo"><span>Amsterdam, the Netherlands</span><span>Supervised by <button class="gusbtn" type="button" aria-label="Say hi to Gus">Gus</button></span></div>
+  <div class="colo"><span>Amsterdam, the Netherlands. Designed by me, built with Claude.</span><span>Supervised by <button class="gusbtn" type="button" aria-label="Say hi to Gus">Gus</button></span></div>
 </section>
 
 </main>
 </div>
 <script>
-/* returning from a case: its cover flies back into the panel, if that panel is on screen */
+
 addEventListener('pagereveal',e=>{ if(!e.viewTransition||!window.navigation||!navigation.activation)return;
   const from=(navigation.activation.from&&navigation.activation.from.url)||''; const m=from.match(/(moodstream|energycheck|kubo|expert|footnote)[.]html/); if(!m)return;
   const k={moodstream:'mood',energycheck:'energy',kubo:'kubo',expert:'expert',footnote:'footnote'}[m[1]], s=document.getElementById('pl-'+k), t=document.getElementById('t-'+k); if(!s)return;
@@ -148,6 +148,6 @@ addEventListener('pagereveal',e=>{ if(!e.viewTransition||!window.navigation||!na
   e.viewTransition.finished.finally(()=>{ s.style.viewTransitionName=''; if(t)t.style.viewTransitionName=''; s.style.transition=''; });
 });
 </script>
-<script src="js/scripts.js?v=20261210" defer></script>
+<script src="js/scripts.js?v=20261216" defer></script>
 </body>
 </html>
