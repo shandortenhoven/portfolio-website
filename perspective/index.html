@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective · The 001</title>
+<meta name="description" content="An editorial you can shop. Perspective, Edition 001: an independent concept for Numbered by Shandor ten Hoven.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Perspective, Edition 001">
+<meta property="og:description" content="An editorial you can shop. An independent concept for Numbered by Shandor ten Hoven.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shandortenhoven.github.io/portfolio-website/perspective/">
+<meta property="og:image" content="https://shandortenhoven.github.io/portfolio-website/perspective/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A1A12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/scene.jpg">
+<link rel="preload" as="image" href="img/frame.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda-latin-opsz-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-latin-wdth-normal.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2");font-weight:400 900;font-style:normal}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2");font-weight:400 900;font-style:italic}
+:root{--ink:#2A1A12;--muted:#6A5E57;--hair:#D6D0C6;--stone:#ECE9E3;--m:24px;--lensmask:url(img/lensmask.png)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--stone)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Mona Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.big{margin:0;font-family:"Bodoni Moda",serif;font-weight:400;font-variation-settings:"opsz" 96;line-height:.86;letter-spacing:-.035em;white-space:nowrap}
+.big em,.it{font-style:italic;letter-spacing:-.03em}
+.dot{margin-left:.02em}
+.pair{display:inline-block;width:38px;height:11px;flex:none;-webkit-mask:var(--lensmask) center/contain no-repeat;mask:var(--lensmask) center/contain no-repeat}
+
+/* header */
+header{position:fixed;z-index:20;left:0;right:0;top:0;height:72px;padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;color:#fff;pointer-events:none}
+header>*{pointer-events:auto;transition:color .3s,background-color .3s}
+header nav:not(.ink){text-shadow:0 0 12px rgba(12,9,6,.7),0 0 3px rgba(12,9,6,.45)}
+header .ink{color:var(--ink)}
+.mark{display:block;width:134px;aspect-ratio:9.4457;background:currentColor;-webkit-mask:url(img/wordmark.svg) 0 50%/contain no-repeat;mask:url(img/wordmark.svg) 0 50%/contain no-repeat}
+header nav{display:flex;gap:24px;font-size:12px}
+header nav a{text-decoration:none}
+header nav a,header nav button{display:inline-flex;align-items:center;height:44px}
+
+/* spreads: every one stays put while the next cuts across it */
+main{position:relative}
+.spread{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;will-change:clip-path}
+.stage{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door{position:absolute;z-index:4;cursor:pointer}
+.door span{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);display:grid;place-items:center;white-space:nowrap;padding:22px 34px;font-size:20px;line-height:1.3;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;background:radial-gradient(closest-side,rgba(14,10,7,.62),rgba(14,10,7,.34) 60%,rgba(14,10,7,0));opacity:0;transition:opacity .5s}
+.wall .door span{color:var(--ink);background:none}
+.door.say span,.door:hover span,.door:focus-visible span{opacity:1}
+.door:focus-visible{outline:none}
+.door:focus-visible span{outline:2px solid currentColor;outline-offset:-10px}
+
+/* 1. the landscape */
+.hero{background:#4A5058;touch-action:pan-y}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.layer .scene{object-position:60% 45%;max-width:none}
+.layer .shade{position:absolute;inset:0;background:radial-gradient(ellipse 40% 26% at 4% 104%,rgba(12,9,6,.62) 0%,rgba(12,9,6,0) 100%),radial-gradient(ellipse 60% 30% at 74% 94%,rgba(12,9,6,.34) 0%,rgba(12,9,6,0) 100%)}
+.topshade{position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(180deg,rgba(12,9,6,.42) 0,rgba(12,9,6,.24) 44px,rgba(12,9,6,0) 100%)}
+.h1,.h2{position:absolute;transition:opacity .22s}
+.swap .h1,.swap .h2{opacity:0}
+.h1{left:0;right:0;top:0;line-height:.8}
+.h1 i{position:absolute;font-style:normal}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.framebox{position:absolute;left:0;top:0;z-index:3;will-change:transform;filter:drop-shadow(0 22px 30px rgba(0,0,0,.36))}
+.lensbox{position:absolute;inset:0;overflow:hidden;isolation:isolate;-webkit-mask:var(--lensmask) 0 0/100% 100% no-repeat;mask:var(--lensmask) 0 0/100% 100% no-repeat;pointer-events:none}
+.lensbox .layer{filter:contrast(1.06) brightness(1.06)}
+.lensbox .tint{position:absolute;inset:0;mix-blend-mode:multiply;transition:background-color .6s ease}
+.lensbox .sun,.lensbox .spec{position:absolute;inset:0;mix-blend-mode:screen}
+.framebox>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.framebox .rim{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;-webkit-mask:url(img/rim.webp) 0 0/100% 100% no-repeat;mask:url(img/rim.webp) 0 0/100% 100% no-repeat}
+.ctl{position:absolute;z-index:5;left:var(--m);bottom:20px}
+.hint{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);margin:0;padding:10px 26px;display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:20px;font-weight:500;color:#fff;pointer-events:none;background:radial-gradient(closest-side,rgba(14,10,7,.62),rgba(14,10,7,.36) 62%,rgba(14,10,7,0));transition:opacity .6s}
+.hint svg{width:22px;height:12px;flex:none;animation:nudge 1.8s ease-in-out infinite}
+.hint svg:first-child{--d:-5px}.hint svg:last-child{--d:5px}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(var(--d))}}
+.tints{display:flex;gap:22px}
+.tints button{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;font-size:14px;color:rgba(255,255,255,.86)}
+.tints button[aria-pressed="true"]{color:#fff}
+.tints button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:currentColor}
+
+/* 2. the corner */
+.macro{background:#26221F}
+.macro .fill{object-position:30% 50%}
+.macro .big{position:absolute;left:66.5%;top:50%;transform:translateY(-50%);line-height:.9}
+.macro .big span{display:block}
+.macro p.small{position:absolute;left:66.5%;bottom:32px;margin:0;max-width:34ch;font-size:16px;color:#E4DDD3}
+
+/* 3. the shadow */
+.wall{color:var(--ink);background:#B9B2A7}
+.wall .fill{left:auto;right:0;width:136%;height:136%;max-width:none;object-position:100% 0}
+.wall .big{position:absolute;left:var(--m)}
+.wall .words{display:flex;justify-content:space-between;right:var(--m)}
+.words button{font:inherit;font-style:italic;letter-spacing:inherit;line-height:1;opacity:.64;transition:opacity .4s;position:relative}
+.words button[aria-pressed="true"]{opacity:1}
+.words button:hover{opacity:.85}
+.words button[aria-pressed="true"]:hover{opacity:1}
+.sh{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:multiply;transform-origin:0 0;-webkit-mask-size:100% 100%;mask-size:100% 100%;will-change:transform}
+.sh.f{background:#5D544E;-webkit-mask-image:url(img/sh-frame.webp);mask-image:url(img/sh-frame.webp)}
+.sh.l{-webkit-mask-image:url(img/sh-lens.webp);mask-image:url(img/sh-lens.webp);transition:background-color .7s ease}
+
+/* 4. the temple */
+.temple{color:var(--ink);background:var(--stone)}
+.temple figure{position:absolute;margin:0;right:0;top:0;width:58%;height:100%;overflow:hidden}
+.temple figure img{object-position:50% 38%}
+.temple .t1{position:absolute;left:var(--m);top:92px;z-index:2}
+.temple .t2{position:absolute;left:var(--m);bottom:78px;z-index:2}
+.temple p.small{position:absolute;left:var(--m);bottom:32px;margin:0;font-size:16px;color:var(--muted)}
+
+/* 5. the shop */
+.pdp{position:relative;z-index:1;background:var(--stone);color:var(--ink)}
+.pdp-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);align-items:start;background:var(--stone)}
+.pics img{width:100%}
+.studio{position:relative;aspect-ratio:4/3;overflow:hidden;margin:0;background:#8d8881}
+.studio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.pics .wide{aspect-ratio:3/2;object-fit:cover}
+.buy{position:sticky;top:0;padding:104px 64px 48px 56px;display:flex;flex-direction:column}
+.buy h2{font-size:clamp(64px,7.4vw,112px);line-height:.9}
+.buy .variant{margin:20px 0 0;color:var(--muted)}
+.buy .price{margin:24px 0 0;font-size:20px;font-weight:500}
+.buy .desc{margin:28px 0 0;max-width:42ch}
+.buy .tintlabel{margin:36px 0 4px;font-size:14px;color:var(--muted)}
+.buy .tints button{color:var(--muted)}
+.buy .tints button[aria-pressed="true"]{color:var(--ink)}
+.cta{display:grid;place-items:center;width:100%;height:58px;margin-top:24px;background:var(--ink);color:#F4F1EC;font-size:16px;font-weight:500;text-decoration:none}
+.cta:hover{background:#3D2A1F}
+.fine{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.acc{margin-top:28px;border-top:1px solid var(--hair)}
+details{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 18px;color:var(--muted)}
+
+footer{position:relative;z-index:1;background:var(--ink);color:#ECE9E3;padding:120px var(--m) 28px}
+footer .big{font-size:clamp(44px,7vw,112px);white-space:normal;max-width:11em;line-height:.95}
+footer .disc{margin:56px 0 0;max-width:58ch;font-size:16px;color:#D8CEC3}
+footer .on{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:16px;font-weight:500;text-decoration-thickness:1px;text-underline-offset:5px}
+footer .full{width:100%;margin-top:120px}
+
+/* the way through a lens */
+#portal{position:fixed;inset:0;z-index:12;overflow:hidden;background:var(--stone);pointer-events:none;display:none}
+#portal .pdp-top{position:absolute;left:0;top:0;right:0}
+#portal .buy{position:static}
+
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(30,20,14,.4);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;z-index:31;right:0;top:0;bottom:0;width:min(440px,100%);padding:28px 28px 32px;background:var(--stone);color:var(--ink);transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s;overflow:auto}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.drawer h3{margin:0;font-weight:500;font-size:16px;line-height:44px}
+.closebtn{position:absolute;right:20px;top:28px;width:44px;height:44px;font-size:24px;line-height:1}
+.item{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:20px}
+.item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.item p{margin:0}
+.soft{color:var(--muted);font-size:14px}
+.keep{display:grid;place-items:center;height:48px;margin-top:8px;font-size:14px}
+.end{display:none;margin-top:28px}
+.end.on{display:block}
+.end p{margin:0 0 10px}
+
+@media (max-width:860px){
+  :root{--m:20px}
+  .mark{width:114px}
+  header nav{gap:18px}
+  .layer .scene{object-position:62% 45%}
+  .hint{font-size:16px;gap:10px;transform:translate(-50%,2px)}
+  .door span{font-size:15px;padding:16px 18px;text-underline-offset:4px}
+  .macro .fill{height:66%;object-position:36% 50%}
+  .macro .stage::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(18,14,12,.8) 0,rgba(18,14,12,.62) 56px,rgba(18,14,12,0) 100%)}
+  .macro .stage::after{content:"";position:absolute;left:0;right:0;top:46%;height:20.2%;background:linear-gradient(180deg,rgba(38,34,31,0),#26221F)}
+  .macro .big{left:var(--m);top:auto;bottom:128px;transform:none;z-index:2}
+  .macro p.small{left:var(--m);right:var(--m);bottom:32px}
+  .wall .fill{width:100%;height:112%;object-position:60% 0}
+  .wall .words{display:block}
+  .words button{display:block;line-height:.98}
+  .temple figure{width:auto;left:18%;top:21%;height:auto;bottom:170px}
+  .temple .t1{top:92px}
+  .temple .t2{bottom:88px}
+  .pdp-top{grid-template-columns:1fr}
+  .buy{position:static;grid-row:2;padding:36px 20px 56px}
+  .buy h2{font-size:72px}
+  .pics{display:contents}
+  .pics .wide{grid-column:1}
+  #fronts,#portal .studio:not(.wide){grid-row:1}
+  footer{padding-top:88px}
+  footer .full{margin-top:88px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:no-preference){
+  .hero.wait .h1,.hero.wait .h2{opacity:0}
+  .hero.wait .framebox{opacity:0}
+  .framebox{transition:opacity .9s ease .2s}
+  .hero.in .h1,.hero.in .h2{transition:opacity 1.1s ease}
+}
+</style>
+</head>
+<body>
+<header id="head">
+  <a class="mark" href="#top" aria-label="Perspective, to the start"></a>
+  <nav aria-label="Main"><a href="#product" id="shopnav">Shop</a><button type="button" id="bagbtn">Bag (<span id="bagcount">0</span>)</button></nav>
+</header>
+
+<main>
+<section class="spread hero wait" id="top" data-tone="light" aria-label="The landscape">
+  <div class="stage">
+    <div class="layer" id="base">
+      <img class="fill scene" src="img/scene.jpg" alt="A travertine terrace with stone columns above the sea in hard low sun">
+      <div class="shade"></div>
+      <h1 class="big h1"><span class="sr">The <span class="zone">terrace</span></span><span class="ln" aria-hidden="true"></span></h1>
+      <div class="topshade"></div>
+      <p class="big it h2">in <span class="tw">amber</span><span class="dot">.</span></p>
+    </div>
+    <div class="framebox" id="framebox">
+      <div class="lensbox" aria-hidden="true">
+        <div class="layer" id="clone"></div>
+        <div class="sun" id="sun"></div><div class="tint" id="tint"></div><div class="spec" id="spec"></div>
+      </div>
+      <img src="img/lensreflect.webp" alt="">
+      <img src="img/frame.webp" alt="The 001, a carved espresso acetate frame, floating over the terrace">
+      <i class="rim" id="rim"></i>
+      <p class="hint" id="hint" aria-hidden="true"><svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 6H2M7 1L2 6l5 5"/></svg><span id="hinttext">Move the frame</span><svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 6h19M15 1l5 5-5 5"/></svg></p>
+      <button class="door" type="button" data-lens="0"><span>Shop The 001</span></button>
+      <button class="door" type="button" data-lens="1"><span>Shop The 001</span></button>
+    </div>
+    <div class="ctl">
+      <div class="tints" id="tints" role="group" aria-label="Lens tint"></div>
+    </div>
+  </div>
+</section>
+
+<section class="spread macro" data-tone="light" aria-label="The corner">
+  <div class="stage">
+    <img class="fill" id="macroimg" src="img/macro.jpg" alt="Extreme close-up of the outer corner of the frame: a white strip of light on the top plane, the cut corner glowing cognac where the sun comes through">
+    <h2 class="big"><span>The</span><span>corner,</span><span class="it">in full</span><span class="it">sun.</span></h2>
+    <p class="small">Three flat planes. The top one takes the sun, the front stays dark, the cut corner lets the light through.</p>
+    <button class="door" type="button" id="macrodoor"><span>Shop The 001</span></button>
+  </div>
+</section>
+
+<section class="spread wall" data-tone="dark" aria-label="The shadow">
+  <div class="stage">
+    <img class="fill" src="img/wall.jpg" alt="A sunlit travertine wall with the shadow of the frame falling across it, light in the lens colour inside the shadow">
+    <h2 class="big w1">The shadow, <em>in</em></h2>
+    <div class="big words" id="words" role="group" aria-label="Lens tint"></div>
+    <i class="sh f"></i><i class="sh l" id="shl"></i>
+    <button class="door" type="button" data-sh="0"><span>Shop The 001</span></button>
+    <button class="door" type="button" data-sh="1"><span>Shop The 001</span></button>
+  </div>
+</section>
+
+<section class="spread temple" data-tone="dark" aria-label="The temple">
+  <div class="stage">
+    <figure data-tone="light"><img class="fill" loading="lazy" src="img/temple.jpg" alt="The temple of the frame held against the sun above the sea, 001 engraved on the outside"></figure>
+    <h2 class="big t1">The temple,</h2>
+    <p class="big it t2">against the light<span class="dot">.</span></p>
+    <p class="small">001, engraved on the outside.</p>
+  </div>
+</section>
+
+<section class="pdp" id="product" data-tone="dark" aria-label="The 001">
+  <div class="pdp-top" id="pdptop">
+    <div class="pics">
+      <figure class="studio" id="fronts" data-tone="light">
+        <img src="img/front_amber.jpg" alt="The 001 on travertine, the sun throwing amber light through the lenses onto the stone">
+        <img src="img/front_olive.jpg" alt="The 001 on travertine, the sun throwing olive light through the lenses onto the stone" style="opacity:0">
+        <img src="img/front_smoke.jpg" alt="The 001 on travertine, the sun throwing grey light through the lenses onto the stone" style="opacity:0">
+      </figure>
+      <figure class="studio wide" id="closeups" data-tone="light">
+        <img loading="lazy" src="img/caustic_amber.jpg" alt="Close-up of the bridge and lower rim, light from the lens lying on the stone">
+        <img loading="lazy" src="img/caustic_olive.jpg" alt="" style="opacity:0">
+        <img loading="lazy" src="img/caustic_smoke.jpg" alt="" style="opacity:0">
+      </figure>
+      <img class="wide" data-tone="light" loading="lazy" src="img/lead.jpg" alt="The 001 in three-quarter view on a travertine plinth">
+    </div>
+    <div class="buy" data-tone="dark">
+      <h2 class="big">The 001</h2>
+      <p class="variant">Espresso acetate, Edition 001</p>
+      <p class="price">€420</p>
+      <p class="desc">Carved from a thick block of espresso acetate. Black where it is thick, cognac where the light gets through.</p>
+      <p class="tintlabel" id="tintLabel">Lens tint: <span id="tintName">Amber</span></p>
+      <div class="tints" id="ptints" role="group" aria-labelledby="tintLabel"></div>
+      <button class="cta" id="cta" type="button">Add to bag</button>
+      <p class="fine">Tints are illustrative, not an optical claim.</p>
+      <div class="acc">
+        <details><summary>Details</summary><p>Cellulose acetate, cut into three planes. One diagonal plane takes away each outer corner. 001 is engraved on the outside of the temple.</p></details>
+        <details><summary>Dimensions</summary><p>Proposed: 146 mm wide, lenses 51 × 30 mm, bridge 22 mm, frame height 42 mm.</p></details>
+        <details><summary>Shipping and returns</summary><p>This is a concept, so nothing ships. In a real shop this is where delivery times and the return window would go.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-tone="light">
+  <p class="big">An editorial <em>you can shop<span class="dot">.</span></em></p>
+  <p class="disc">An independent concept for Numbered by Shandor ten Hoven</p>
+  <a class="on" href="https://shandortenhoven.github.io/portfolio-website/">See the rest of my work</a>
+  <img class="full" src="img/wordmark-trav.svg" alt="Perspective">
+</footer>
+
+<div id="portal" aria-hidden="true"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Bag">
+  <button class="closebtn" id="closeBtn" type="button" aria-label="Close bag">&times;</button>
+  <h3 id="bagtitle">In your bag</h3>
+  <div class="item"><img id="bagimg" src="img/front_amber.jpg" alt=""><div><p>The 001</p><p class="soft" id="bagline">Espresso acetate, amber lenses</p><p class="soft">€420</p></div></div>
+  <div id="bagmain"><button class="cta" id="checkout" type="button">Checkout</button><a class="keep" href="#" id="keep">Continue shopping</a></div>
+  <div class="end" id="end"><p>That's the end of the concept.</p><p class="soft">In a real shop, checkout would start here.</p><a class="cta" href="https://shandortenhoven.github.io/portfolio-website/">See more of my work</a></div>
+</aside>
+
+<script>
+{
+const TINTS=[
+  {id:"amber",name:"Amber",dot:"#A97B49",light:"#D2A877",mult:"rgb(230,186,132)",wall:"rgb(233,182,120)"},
+  {id:"olive",name:"Olive",dot:"#7A8062",light:"#A9B08F",mult:"rgb(180,190,150)",wall:"rgb(186,192,146)"},
+  {id:"smoke",name:"Smoke",dot:"#545559",light:"#A2A3A8",mult:"rgb(126,127,132)",wall:"rgb(158,158,162)"},
+];
+const LENS=[[[.2724,.89],[.2852,.8882],[.2979,.885],[.3107,.8802],[.3233,.8733],[.3359,.8637],[.3482,.8509],[.3601,.8341],[.3713,.8122],[.3815,.7848],[.3904,.7522],[.398,.7156],[.4045,.6766],[.4101,.6358],[.4149,.5937],[.4187,.5504],[.4216,.5063],[.4229,.4613],[.4221,.4161],[.4192,.3721],[.4139,.331],[.4062,.2952],[.3964,.2658],[.3854,.2429],[.3736,.2254],[.3613,.2118],[.3489,.2013],[.3363,.193],[.3236,.1864],[.3109,.1809],[.2982,.1765],[.2854,.1729],[.2727,.1701],[.2599,.1679],[.2471,.1668],[.2343,.1665],[.2215,.1667],[.2087,.1674],[.1959,.1691],[.1832,.1715],[.1704,.1748],[.1577,.1794],[.145,.1855],[.1324,.1934],[.1199,.2042],[.1078,.2194],[.0968,.2417],[.0876,.2728],[.0813,.3117],[.0777,.355],[.076,.4],[.0757,.4453],[.0763,.4906],[.0779,.5356],[.0805,.5799],[.0842,.6234],[.0891,.6654],[.0952,.7052],[.1028,.7415],[.112,.7731],[.1224,.7994],[.1338,.8204],[.1458,.8367],[.1581,.8495],[.1705,.8598],[.1831,.8681],[.1958,.8749],[.2085,.8801],[.2213,.8843],[.234,.8874],[.2468,.8894],[.2596,.8904]],[[.7433,.8898],[.7561,.889],[.7688,.8871],[.7816,.8837],[.7944,.8791],[.8071,.8732],[.8197,.8657],[.8322,.8566],[.8447,.8455],[.8569,.8316],[.8687,.8138],[.8798,.7914],[.89,.7636],[.8988,.7307],[.906,.6934],[.9119,.653],[.9163,.6104],[.9196,.5666],[.9219,.5219],[.9232,.4768],[.9236,.4315],[.9229,.3862],[.9209,.3415],[.9167,.2988],[.9098,.2611],[.9003,.2313],[.8889,.2106],[.8767,.1967],[.8642,.1869],[.8516,.1798],[.8388,.1745],[.8261,.1704],[.8133,.1673],[.8005,.165],[.7878,.1636],[.775,.1629],[.7622,.1629],[.7494,.1638],[.7366,.1658],[.7238,.1684],[.711,.1716],[.6983,.1756],[.6856,.1805],[.6729,.1864],[.6602,.1936],[.6477,.2026],[.6352,.2138],[.6231,.2282],[.6114,.247],[.6006,.2714],[.5914,.3027],[.5844,.3403],[.5798,.3824],[.5774,.427],[.577,.4723],[.5783,.5173],[.5814,.5611],[.5857,.6038],[.5907,.6456],[.5965,.686],[.6033,.7245],[.6112,.7601],[.6205,.7914],[.631,.8173],[.6424,.8378],[.6545,.8533],[.6669,.865],[.6795,.8738],[.6922,.8802],[.7049,.8848],[.7177,.8878],[.7305,.8894]]];
+// the lens in the close-up, in the photo's own coordinates; it runs on past the edge of the picture
+const MACRO=[[-.30,.02],[0,.12],[.09,.142],[.18,.168],[.27,.21],[.345,.275],[.394,.35],[.424,.45],[.430,.55],[.419,.667],[.393,.767],[.355,.867],[.30,.967],[.22,1.06],[0,1.2],[-.3,1.1],[-.45,.6]];
+const RATIO=509/1800, $=id=>document.getElementById(id), all=(s,r=document)=>[...r.querySelectorAll(s)];
+const lerp=(a,b,k)=>a+(b-a)*k, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, touch=matchMedia("(hover: none)").matches;
+const hero=$("top"), fb=$("framebox"), base=$("base"), clone=$("clone");
+let lastZone="terrace", tint=0, fx=.47, fy=.435, tx=fx, ty=fy, vx=0, vy=0, tilt=0, bag=0, F={x:0,y:0,fw:1,fh:1}, busy=false;
+
+/* the lenses show the same scene, so they carry a copy of it */
+clone.innerHTML=base.innerHTML.replace("<h1","<p").replace("</h1>","</p>").replace(/alt="[^"]*"/,'alt=""');
+
+/* tint: one choice, shared by the campaign and the shop */
+const mk=(wrap,onDark)=>TINTS.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.innerHTML=`<span class="pair" style="background:${onDark?t.light:t.dot}"></span>${t.name}`;wrap.appendChild(b)});
+mk($("tints"),true); mk($("ptints"),false);
+TINTS.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.textContent=t.id+(i<2?",":".");$("words").appendChild(b)});
+function setTint(i){
+  tint=i; const t=TINTS[i];
+  $("tint").style.backgroundColor=t.mult; $("shl").style.backgroundColor=t.wall;
+  all("#tints button,#ptints button,#words button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+  all(".tw").forEach(el=>el.textContent=t.id); fitHero();
+  $("tintName").textContent=t.name;
+  ["fronts","closeups"].forEach(id=>[...$(id).children].forEach((im,k)=>im.style.opacity=k===i?1:0));
+  $("bagimg").src=`img/front_${t.id}.jpg`; $("bagline").textContent=`Espresso acetate, ${t.id} lenses`;
+  all(".door").forEach(b=>b.setAttribute("aria-label",`Shop The 001 in ${t.id}`+(b.dataset.lens?". Arrow keys move the frame.":"")));
+}
+["tints","ptints","words"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b){setTint(+b.dataset.i);e.stopPropagation()}}));
+
+/* photo coordinates (1536 x 1024, object-fit: cover) */
+const pos=()=>innerWidth<=860?.62:.6;
+const crop=(w,h)=>w/h>.95?1.25:1; // a slightly closer crop on wide screens, so the opening between the columns is wide enough for the type
+function box(w,h){const s=Math.max(w/1536,h/1024)*crop(w,h),iw=1536*s,ih=1024*s;return{s,iw,ih,ox:(w-iw)*pos(),oy:(h-ih)*.45}}
+function zoneAt(u,v){if(v>.70)return "terrace";if(v<.29)return "sky";if(v<.41)return "horizon";if(v<.50&&u>.31)return "sea";if(u<.52)return "steps";return "wall"}
+const restY=()=>(HL.hy+HL.f*.34+F.fh/2)/hero.clientHeight; // clear of the word, comma included
+
+const width=(el,f)=>{el.style.fontSize="100px";const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width/100};
+const fit=(el,target,cap=1e9)=>{const f=Math.min(cap,target/width(el));el.style.fontSize=f+"px";return f};
+const COLS=[[393,476],[1099,1225]];
+const ruler=document.createElement("p"); ruler.className="big"; ruler.setAttribute("aria-hidden","true"); ruler.style.cssText="position:fixed;visibility:hidden;left:0;top:0;font-size:200px"; document.body.append(ruler);
+const memo={};
+function glyphs(str){ // character, start and width in em, kerning included
+  if(memo[str])return memo[str]; ruler.textContent=str; const n=ruler.firstChild,r=document.createRange(),o=[];
+  for(let i=0;i<str.length;i++){r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();o.push([str[i],b.left/200,b.width/200])}
+  return memo[str]=o.map(g=>[g[0],g[1]-o[0][1]-.018,g[2]]);
+}
+/* the headline: one line, whole, in the opening between the two near columns, with air on both sides, standing on the horizon */
+function headline(zone,{w,hy,top,m,cols,pad}){
+  const adv=t=>{const G=glyphs(t),l=G[G.length-1];return l[1]+l[2]}, two=cols[0], four=cols[1];
+  const L=(two[1]>m?two[1]+pad:m), R=four[0]<w-m?four[0]-pad:w-m, f=Math.min((hy-top)/.70,(R-L)/adv("The horizon,")), str="The "+zone+",";
+  return{f,rows:[{out:glyphs(str).map(g=>[g[0],L+g[1]*f])}]};
+}
+const letters=(c,lead)=>c.rows.map((r,j)=>r.out.filter(g=>g[0]!==" ").map(g=>`<i style="left:${g[1].toFixed(1)}px;top:${(j*lead*c.f).toFixed(1)}px">${g[0]}</i>`).join("")).join("");
+let HL={hy:0,f:0}, intro=false;
+
+function fitHero(){
+  const w=hero.clientWidth,h=hero.clientHeight,b=box(w,h),hy=b.oy+.3645*b.ih,phone=innerWidth<=860,m=phone?20:24;
+  const cols=COLS.map(c=>[b.ox+c[0]/1536*b.iw,b.ox+c[1]/1536*b.iw]), pad=phone?clamp(w*.052,16,40):clamp(w*.032,40,60), c=headline(lastZone,{w,hy,top:76,m,cols,pad});
+  HL={hy,f:c.f};
+  const fw=phone?Math.min(w*.9,h*.8):Math.min(w*.58,h*1.02,980), below=hy+c.f*.34+fw*RATIO+58; // the second line keeps clear of the frame and its cue
+  const q0=base.querySelector(".h2"), f2=fit(q0,w/h<.9?w-2*m:phone?w*.72:w*.62,Math.max(90,(h-(phone?84:14)-below)/.8)), html=letters(c,.9), free=w-2*m-q0.getBoundingClientRect().width;
+  [base,clone].forEach(L=>{
+    const p=L.querySelector(".h1"),q=L.querySelector(".h2"),k=L.querySelector(".scene");
+    p.querySelector(".ln").innerHTML=html; p.style.fontSize=c.f+"px"; p.style.top=(hy-c.f*(.688+(c.rows.length-1)*.9))+"px";
+    q.style.fontSize=f2+"px"; q.style.right=m+"px"; q.style.bottom=(free<$("tints").offsetWidth+32?84:14)+"px";
+    k.style.left=b.ox+"px"; k.style.top=b.oy+"px"; k.style.width=b.iw+"px"; k.style.height=b.ih+"px";
+  });
+}
+
+/* the frame; scene and words inside the lenses stay locked to the page */
+let cand="",candSince=0;
+const local=(px,py)=>{const cx=F.fw/2,cy=F.fh/2,a=tilt*Math.PI/180,dx=px-cx,dy=py-cy;return[F.x+cx+dx*Math.cos(a)-dy*Math.sin(a),F.y+cy+dx*Math.sin(a)+dy*Math.cos(a)]};
+function place(now){
+  const w=hero.clientWidth,h=hero.clientHeight,phone=innerWidth<=860;
+  const fw=phone?Math.min(w*.9,h*.8):Math.min(w*.58,h*1.02,980), fh=fw*RATIO;
+  const lift=reduce?0:Math.sin((now??0)/1000*2*Math.PI/6);
+  const x=clamp(fx*w,fw*.40,w-fw*.30)-fw/2, y=clamp(fy*h,fh/2+56,h-fh/2-(phone?96:20))-fh/2+lift*fh*.02;
+  F={x,y,fw,fh};
+  fb.style.width=fw+"px"; fb.style.height=fh+"px";
+  fb.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${tilt.toFixed(2)}deg)`;
+  clone.style.width=w+"px"; clone.style.height=h+"px";
+  clone.style.transformOrigin=`${(fw/2).toFixed(2)}px ${(fh/2).toFixed(2)}px`;
+  clone.style.transform=`rotate(${(-tilt).toFixed(2)}deg) translate(${(-x).toFixed(2)}px,${(-y).toFixed(2)}px)`;
+  // the closer to the low sun, the more it flares in the glass and catches on the cut edges
+  const b=box(w,h), S=[b.ox+1.06*b.iw,b.oy+.27*b.ih], dx=S[0]-(x+fw/2), dy=S[1]-(y+fh/2), d=Math.hypot(dx,dy)||1;
+  const p=Math.pow(clamp(1-d/(w*.95),0,1),1.25), ux=dx/d, uy=dy/d;
+  $("sun").style.background=`radial-gradient(circle ${(fw*1.15)|0}px at ${((S[0]-x)/fw*100).toFixed(1)}% ${((S[1]-y)/fh*100).toFixed(1)}%, rgba(255,250,238,${Math.min(1,1.05*p).toFixed(3)}) 0%, rgba(255,232,190,${(.45*p).toFixed(3)}) 24%, rgba(255,220,170,0) 100%)`;
+  const g=c=>`radial-gradient(ellipse ${(fw*.036)|0}px ${(fw*.018)|0}px at ${(c*100+ux*11).toFixed(1)}% ${(52+uy*24).toFixed(1)}%, rgba(255,255,255,${Math.min(1,1.1*p).toFixed(3)}) 0%, rgba(255,252,242,${(.3*p).toFixed(3)}) 35%, rgba(255,255,255,0) 100%)`;
+  $("spec").style.background=g(.249)+","+g(.750);
+  $("rim").style.background=`linear-gradient(${(Math.atan2(dx,-dy)*180/Math.PI).toFixed(1)}deg, rgba(255,214,160,.10) 30%, rgba(255,226,184,${Math.min(1,.25+1.1*p).toFixed(3)}) 100%)`;
+  const u=(x+fw/2-b.ox)/b.iw, v=(y+fh*.55-b.oy)/b.ih, z=intro?"terrace":zoneAt(u,v);
+  if(z!==cand){cand=z;candSince=now??0}
+  if(z!==lastZone&&(now==null||now-candSince>=260)){lastZone=z;swapZone(z)}
+}
+let swapT=0;
+function swapZone(z){
+  const go=()=>{all(".zone").forEach(el=>el.textContent=z);fitHero()};
+  if(reduce||!hero.classList.contains("in")){go();return}
+  [base,clone].forEach(L=>L.classList.add("swap")); clearTimeout(swapT);
+  swapT=setTimeout(()=>{go();[base,clone].forEach(L=>L.classList.remove("swap"))},230);
+}
+
+/* lens buttons have the shape of the lens */
+all("#framebox .door").forEach((b,i)=>{const P=LENS[i],xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  b.style.cssText=`left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%;clip-path:polygon(${P.map(p=>`${((p[0]-x0)/(x1-x0)*100).toFixed(1)}% ${((p[1]-y0)/(y1-y0)*100).toFixed(1)}%`).join(",")})`});
+const shape=(b,P)=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys);b.style.left=x0+"px";b.style.top=y0+"px";b.style.width=Math.max(...xs)-x0+"px";b.style.height=Math.max(...ys)-y0+"px";b.style.clipPath=`polygon(${P.map(p=>`${(p[0]-x0).toFixed(1)}px ${(p[1]-y0).toFixed(1)}px`).join(",")})`};
+
+/* close-up */
+let macroPoly=[];
+function layMacro(){
+  const im=$("macroimg"),w=im.clientWidth,h=im.clientHeight,phone=innerWidth<=860,s=Math.max(w/1920,h/1280),iw=1920*s,ih=1280*s,ox=(w-iw)*(phone?.36:.30),oy=(h-ih)*.5;
+  macroPoly=MACRO.map(p=>[ox+p[0]*iw,oy+p[1]*ih]);
+  const W=document.querySelector(".macro").clientWidth;
+  shape($("macrodoor"),macroPoly.map(p=>[clamp(p[0],0,W),clamp(p[1],0,h)]));
+  const t=document.querySelector(".macro .big"),f=phone?Math.min((W-40)/3.0,h*.2):Math.min((W*.335-24)/2.98,innerHeight*.19); t.style.fontSize=f+"px";
+}
+
+/* the shadow: the master frame's own outline, thrown on the wall; the sun follows the pointer a little */
+let shM=null,sway=0,swayT=0;
+function layWall(now){
+  const el=document.querySelector(".wall .stage"),W=el.clientWidth,H=el.clientHeight,phone=innerWidth<=860;
+  const sw=phone?W*1.22:Math.min(W*.82,H*1.52), sh=sw*440/1344;
+  const k=Math.tan((-13+sway*5)*Math.PI/180), r=-6*Math.PI/180, sy=1.24;
+  const ca=Math.cos(r),sa=Math.sin(r), a=ca,b=sa,c=(k*ca-sa)*sy,d=(k*sa+ca)*sy;
+  const cx=(phone?.50:.545)*W-sway*22, cy=(phone?.47:.53)*H, e=cx-(a*sw/2+c*sh/2), f=cy-(b*sw/2+d*sh/2);
+  shM={a,b,c,d,e,f,sw,sh};
+  all(".sh").forEach(s=>{s.style.width=sw+"px";s.style.height=sh+"px";s.style.transform=`matrix(${[a,b,c,d,e,f].map(v=>v.toFixed(4)).join(",")})`});
+}
+const shPoly=i=>LENS[i].map(p=>{const X=(.03125+p[0]*.9375)*shM.sw,Y=(.0954+p[1]*.8092)*shM.sh;return[shM.a*X+shM.c*Y+shM.e,shM.b*X+shM.d*Y+shM.f]});
+function wallType(){
+  const el=document.querySelector(".wall"),W=el.clientWidth,H=el.clientHeight,phone=innerWidth<=860,m=phone?20:24,a=el.querySelector(".w1"),b=$("words");
+  if(phone){a.innerHTML='The<br>shadow,<br><em>in</em>';const f=Math.min((W-40)/3.5,H*.15);a.style.fontSize=f+"px";a.style.top="84px";b.style.fontSize=f+"px";b.style.bottom="20px"}
+  else{a.innerHTML='The shadow, <em>in</em>';const f=fit(a,W-2*m,H*.34);a.style.top="78px";b.style.fontSize=Math.min((W-2*m)/8.15,H*.27)+"px";b.style.bottom="14px"}
+  all("[data-sh]").forEach((d,i)=>shape(d,shPoly(i)));
+}
+function templeType(){
+  const el=document.querySelector(".temple"),W=el.clientWidth,H=el.clientHeight,phone=innerWidth<=860;
+  fit(el.querySelector(".t1"),phone?W-40:W*.625,H*.3); fit(el.querySelector(".t2"),phone?W-40:W*.375,H*.2);
+}
+function layout(){fitHero();place();if(!window.READY){fx=tx=innerWidth<=860?.5:.47;fy=ty=restY();place()}layMacro();layWall();wallType();templeType();onScroll()}
+addEventListener("resize",layout);
+
+/* spreads cut in on the same slant as the corner of the frame */
+const spreads=all(".spread"), blocks=[...spreads,$("product")], toned=all("[data-tone]");
+const mark=document.querySelector(".mark"), nav=document.querySelector("header nav");
+function tone(){ // each side of the header takes its colour from what is behind it
+  for(const [el,x] of [[mark,90],[nav,innerWidth-70]]){let t="light";for(const n of toned){const b=n.getBoundingClientRect();if(b.top<=36&&b.bottom>36&&b.left<=x&&b.right>=x&&n.closest(".spread")?.style.visibility!=="hidden")t=n.dataset.tone}
+    el.classList.toggle("ink",t==="dark")}
+}
+function onScroll(){
+  const vh=innerHeight;
+  for(let i=1;i<blocks.length;i++){
+    const el=blocks[i], top=el.getBoundingClientRect().top, q=clamp(top/vh,0,1), c=reduce?0:q*vh*.26, odd=i%2;
+    el.style.clipPath=q>0&&q<1?`polygon(0 ${odd?c:0}px,100% ${odd?0:c}px,100% 100%,0 100%)`:"none";
+    if(!busy)spreads[i-1].style.visibility=q<=0?"hidden":"visible";
+  }
+  tone();
+}
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
+
+/* through the lens: the picture opens from the lens outwards, and the shop is what you see in it */
+const productTop=()=>Math.round($("product").getBoundingClientRect().top+scrollY);
+function land(y){try{history.pushState({from:y},"","#product")}catch(e){} scrollTo({top:productTop(),behavior:"instant"});onScroll()}
+addEventListener("popstate",()=>{const y=sessionY;if(y!=null){scrollTo({top:y,behavior:"instant"});onScroll();sessionY=null}});
+let sessionY=null;
+function portal(){
+  const P=$("portal"),v=$("pdptop").cloneNode(true);v.removeAttribute("id");all("[id]",v).forEach(n=>n.removeAttribute("id"));all("button,summary,a",v).forEach(n=>n.tabIndex=-1);
+  P.replaceChildren(v);return[P,v];
+}
+function gauge(P,c){ // how far to scale the outline around c until it covers the window
+  const W=innerWidth,H=innerHeight,C=[[0,0],[W,0],[W,H],[0,H]];let S=1;
+  for(const q of C){const dx=q[0]-c[0],dy=q[1]-c[1];let hit=1e-6;
+    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],ex=b[0]-a[0],ey=b[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
+      const t=((a[0]-c[0])*ey-(a[1]-c[1])*ex)/den,u=((a[0]-c[0])*dy-(a[1]-c[1])*dx)/den;if(t>0&&u>=0&&u<=1)hit=Math.max(hit,t)}
+    S=Math.max(S,1/hit)}
+  return S*1.04;
+}
+let dive=null;
+function diveSet(k){ // k 0..1; also used by the checks
+  const {stage,P,v,poly,c,S1}=dive, e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, S=Math.exp(Math.log(S1)*e), W=innerWidth,H=innerHeight;
+  stage.style.transformOrigin=`${c[0]}px ${c[1]}px`; stage.style.transform=`scale(${S.toFixed(4)})`;
+  P.style.clipPath=`polygon(${poly.map(p=>`${(c[0]+(p[0]-c[0])*S).toFixed(1)}px ${(c[1]+(p[1]-c[1])*S).toFixed(1)}px`).join(",")})`;
+  P.style.opacity=clamp(k/.22,0,1); const z=lerp(.52,1,e);
+  v.style.transformOrigin="0 0"; v.style.transform=`translate(${((c[0]-W*z/2)*(1-e)+(W-W*z)/2*e).toFixed(1)}px,${((c[1]-H*z/2)*(1-e)+(H-H*z)/2*e).toFixed(1)}px) scale(${z.toFixed(4)})`;
+  if(k>.62)nav.classList.toggle("ink",innerWidth>860);
+}
+function diveStart(stage,poly){
+  const vis=poly.map(p=>[clamp(p[0],-20,innerWidth+20),clamp(p[1],-20,innerHeight+20)]);
+  const c=[vis.reduce((s,p)=>s+p[0],0)/vis.length,vis.reduce((s,p)=>s+p[1],0)/vis.length];
+  const [P,v]=portal(); P.style.display="block"; dive={stage,P,v,poly,c,S1:gauge(poly,c)}; diveSet(0);
+}
+function diveEnd(){const d=dive;dive=null;d.stage.style.transform="none";d.stage.style.transformOrigin="";d.P.style.display="none";d.P.replaceChildren()}
+function step(stage,poly){
+  if(busy)return; const y=scrollY; sessionY=y;
+  if(reduce){land(y);$("cta").focus({preventScroll:true});return}
+  busy=true; diveStart(stage,poly);
+  const stop=e=>e.preventDefault(); addEventListener("wheel",stop,{passive:false}); addEventListener("touchmove",stop,{passive:false});
+  const t0=performance.now(),D=1250;
+  const run=n=>{const k=Math.min(1,(n-t0)/D);diveSet(k);if(k<1){requestAnimationFrame(run);return}
+    land(y);requestAnimationFrame(()=>{diveEnd();busy=false;removeEventListener("wheel",stop);removeEventListener("touchmove",stop);onScroll();$("cta").focus({preventScroll:true})})};
+  requestAnimationFrame(run);
+}
+const heroPoly=i=>LENS[i].map(p=>local(p[0]*F.fw,p[1]*F.fh));
+const heroStage=hero.querySelector(".stage"),macroStage=document.querySelector(".macro .stage"),wallStage=document.querySelector(".wall .stage");
+let dragged=0;
+all("#framebox .door").forEach((b,i)=>b.addEventListener("click",e=>{e.stopPropagation();if(dragged>8){dragged=0;return}step(heroStage,heroPoly(i))}));
+$("macrodoor").addEventListener("click",()=>step(macroStage,macroPoly));
+all("[data-sh]").forEach((b,i)=>b.addEventListener("click",()=>step(wallStage,shPoly(i))));
+$("shopnav").addEventListener("click",e=>{
+  const y=scrollY,vh=innerHeight,i=spreads.findIndex((s,k)=>{const n=blocks[k+1].getBoundingClientRect().top;return n>vh*.98&&s.getBoundingClientRect().top<2});
+  e.preventDefault(); if(y>=productTop()-4&&y<productTop()+4)return;
+  if(i===0)step(heroStage,heroPoly(1));else if(i===1)step(macroStage,macroPoly);else if(i===2)step(wallStage,shPoly(1));else{sessionY=y;land(y)}
+});
+document.querySelector(".mark").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?"instant":"smooth"})});
+
+/* bag */
+let lastFocus=null;
+const open=()=>{lastFocus=document.activeElement;$("drawer").classList.add("open");$("scrim").classList.add("open");$("end").classList.remove("on");$("bagmain").style.display="";$("closeBtn").focus()};
+const close=()=>{$("drawer").classList.remove("open");$("scrim").classList.remove("open");(lastFocus||$("cta")).focus({preventScroll:true})};
+$("cta").addEventListener("click",()=>{bag=1;$("bagcount").textContent=bag;open()});
+$("bagbtn").addEventListener("click",()=>{if(bag)open();else $("shopnav").click()});
+$("closeBtn").addEventListener("click",close); $("scrim").addEventListener("click",close);
+$("keep").addEventListener("click",e=>{e.preventDefault();close()});
+$("checkout").addEventListener("click",()=>{$("bagmain").style.display="none";$("end").classList.add("on")});
+addEventListener("keydown",e=>{
+  if(!$("drawer").classList.contains("open"))return;
+  if(e.key==="Escape")close();
+  if(e.key==="Tab"){const f=all("button,a",$("drawer")).filter(n=>n.offsetParent),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+
+/* live: the pointer looks through the right-hand lens; a damped spring carries the frame */
+function live(){
+  let dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0; const doors=all("#framebox .door"),hint=$("hint");
+  const phone=innerWidth<=860, home=[phone?.5:.47,restY()], from=[phone?.72:.66,(HL.hy-HL.f*.3)/hero.clientHeight]; let t0=0,idle=0;
+  if(touch)$("hinttext").textContent="Drag the frame";
+  doors[1].classList.add("say"); $("macrodoor").classList.add("say"); document.querySelector(`[data-sh="${phone?1:0}"]`).classList.add("say");
+  intro=true; if(!reduce){fx=tx=from[0];fy=ty=from[1]} else {fx=tx=home[0];fy=ty=home[1]}
+  // opening move: the frame slides in over the letters; without input it keeps drifting a little now and then
+  const auto=now=>{if(moved||reduce)return; home[1]=restY(); t0=t0||now; const k=clamp((now-t0-250)/1900,0,1),e=1-Math.pow(1-k,3); let x=lerp(from[0],home[0],e),y=lerp(from[1],home[1],e);
+    const q=(now-t0-4200)/5200; if(q>0&&q<4){const f=q%1;if(f<.42)x+=Math.sin(f/.42*2*Math.PI)*(phone?.09:.055)} tx=x;ty=y};
+  const seen=()=>{if(!moved){moved=true;intro=false;clearTimeout(idle);idle=setTimeout(()=>hint.style.opacity=0,1800)}};
+  hero.addEventListener("pointermove",e=>{
+    if(busy||e.target.closest(".ctl"))return; const r=hero.getBoundingClientRect();
+    if(e.pointerType==="mouse"){tx=(e.clientX-r.left-F.fw*.25)/r.width;ty=(e.clientY-r.top)/r.height;seen()}
+    else if(dragging){dragged=Math.max(dragged,Math.hypot(e.clientX-sx,e.clientY-sy));tx=ox+(e.clientX-sx)/r.width;ty=oy+(e.clientY-sy)/r.height;seen()}
+  });
+  fb.style.touchAction="none";
+  fb.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;dragging=true;dragged=0;sx=e.clientX;sy=e.clientY;ox=tx=fx;oy=ty=fy;hero.setPointerCapture?.call(hero,e.pointerId)});
+  let tap=null;
+  hero.addEventListener("pointerup",e=>{
+    if(!dragging)return; dragging=false;
+    if(dragged<=8&&e.pointerType!=="mouse"){const el=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.classList?.contains("door"));if(el)step(heroStage,heroPoly(+el.dataset.lens))}
+  });
+  hero.addEventListener("pointercancel",()=>dragging=false);
+  hero.addEventListener("click",e=>{ // a mouse click anywhere on the picture goes through the lens the pointer is in
+    if(e.target.closest(".ctl")||e.target.closest(".door")||touch)return; step(heroStage,heroPoly(1))});
+  doors.forEach(b=>b.addEventListener("keydown",e=>{const s=.035;if(e.key==="ArrowLeft")tx-=s;else if(e.key==="ArrowRight")tx+=s;else if(e.key==="ArrowUp")ty-=s;else if(e.key==="ArrowDown")ty+=s;else return;e.preventDefault();tx=clamp(tx,0,1);ty=clamp(ty,0,1);seen()}));
+  document.querySelector(".wall").addEventListener("pointermove",e=>{if(e.pointerType==="mouse")swayT=(e.clientX/innerWidth-.5)*2});
+  let last=performance.now();
+  const tick=now=>{
+    const dt=Math.min(2,(now-last)/16.67); last=now;
+    if(!busy&&hero.style.visibility!=="hidden"){
+      auto(now);
+      tx=clamp(tx,-.1,1.1);ty=clamp(ty,0,1);
+      if(reduce){fx=tx;fy=ty;tilt=0}
+      else{const k=.06,d=Math.pow(.58,dt);vx=(vx+(tx-fx)*k*dt)*d;vy=(vy+(ty-fy)*k*dt)*d;fx+=vx*dt;fy+=vy*dt;tilt=lerp(tilt,clamp(-vx*240,-4,4),.18)}
+      place(now);
+    }
+    const wr=blocks[2].getBoundingClientRect().top;
+    if(!busy&&wr<innerHeight&&blocks[2].style.visibility!=="hidden"){
+      const g=reduce?0:touch?Math.sin(now/2600)*.7:swayT+Math.sin(now/3400)*.12; if(Math.abs(g-sway)>.002){sway=lerp(sway,g,.05);layWall();all("[data-sh]").forEach((d,i)=>shape(d,shPoly(i)))}
+    }
+    requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+
+/* for checks and stills */
+window.__at=(a,b,t)=>{fx=tx=a;fy=ty=b;tilt=0;if(t!=null)setTint(t);const z0=lastZone;place(0);const u=cand;all(".zone").forEach(el=>el.textContent=u);lastZone=u;fitHero();place(0)};
+window.__dive=(which,k)=>{busy=true;if(!dive)which==="hero"?diveStart(heroStage,heroPoly(1)):which==="macro"?diveStart(macroStage,macroPoly):diveStart(wallStage,shPoly(1));diveSet(k)};
+
+const demo=location.search.includes("demo");
+Promise.all([document.fonts.load('100px "Bodoni Moda"'),document.fonts.load('italic 100px "Bodoni Moda"'),document.fonts.ready,...all("#top img").map(i=>i.decode?i.decode().catch(()=>{}):0)]).then(()=>{
+  setTint(0); layout();
+  hero.classList.remove("wait"); hero.classList.add("in");
+  setTimeout(()=>hero.classList.remove("in")||hero.classList.add("ready","in"),1200);
+  if(!demo)live();
+  if(location.hash==="#product")scrollTo({top:productTop(),behavior:"instant"});
+  window.READY=true;
+});
+}
+</script>
+</body>
+</html>
