@@ -140,8 +140,15 @@ details p{margin:0 0 18px;color:var(--muted)}
 
 footer{position:relative;z-index:1;background:var(--ink);color:#ECE9E3;padding:120px var(--m) 28px}
 footer .big{font-size:clamp(44px,7vw,112px);white-space:normal;max-width:11em;line-height:.95}
-footer .disc{margin:56px 0 0;max-width:58ch;font-size:16px;color:#D8CEC3}
-footer .on{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:16px;font-weight:500;text-decoration-thickness:1px;text-underline-offset:5px}
+footer .disc{margin:40px 0 0;font-size:16px;color:#D8CEC3}
+.on{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:168px;margin-top:72px;padding:0 48px;background:var(--stone);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.on span{font-family:"Bodoni Moda",serif;font-variation-settings:"opsz" 96;font-size:clamp(34px,5.6vw,88px);line-height:1;letter-spacing:-.03em}
+.on .lens{position:relative;flex:none;width:132px;aspect-ratio:1.68;display:grid;place-items:center}
+.on .lens::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--lens,rgb(233,182,120));clip-path:polygon(50% 100%,56% 99.6%,65% 97%,74% 93%,82% 87%,89% 78%,94.5% 66%,98% 53%,99.7% 39%,99% 24%,94% 11%,86% 5%,75% 2%,60% .4%,45% 0,30% 1.2%,18% 4%,9% 9%,3% 20%,0 36%,.8% 52%,4% 68%,11% 82%,20% 91%,32% 97%,41% 99.5%);transition:transform .75s cubic-bezier(.6,0,.2,1),background-color .4s}
+.on .lens svg{width:44px;height:20px;transition:transform .5s cubic-bezier(.3,0,.2,1)}
+.on:hover .lens::before,.on:focus-visible .lens::before,.on:active .lens::before{transform:scale(34)}
+.on:hover .lens svg,.on:focus-visible .lens svg{transform:translateX(12px)}
+.on:focus-visible{outline:3px solid var(--stone);outline-offset:5px}
 footer .full{width:100%;margin-top:120px}
 
 /* the way through a lens */
@@ -189,6 +196,9 @@ footer .full{width:100%;margin-top:120px}
   .pics .wide{grid-column:1}
   #fronts,#portal .studio:not(.wide){grid-row:1}
   footer{padding-top:88px}
+  .on{min-height:112px;margin-top:56px;padding:0 20px}
+  .on .lens{width:84px}
+  .on .lens svg{width:30px}
   footer .full{margin-top:88px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -300,7 +310,7 @@ footer .full{width:100%;margin-top:120px}
 <footer data-tone="light">
   <p class="big">An editorial <em>you can shop<span class="dot">.</span></em></p>
   <p class="disc">An independent concept for Numbered by Shandor ten Hoven</p>
-  <a class="on" href="https://shandortenhoven.github.io/portfolio-website/">See the rest of my work</a>
+  <a class="on" href="https://shandortenhoven.github.io/portfolio-website/"><span>See my portfolio</span><i class="lens" aria-hidden="true"><svg viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 10h40M33 2l8 8-8 8"/></svg></i></a>
   <img class="full" src="img/wordmark-trav.svg" alt="Perspective">
 </footer>
 
@@ -311,7 +321,7 @@ footer .full{width:100%;margin-top:120px}
   <h3 id="bagtitle">In your bag</h3>
   <div class="item"><img id="bagimg" src="img/front_amber.jpg" alt=""><div><p>The 001</p><p class="soft" id="bagline">Espresso acetate, amber lenses</p><p class="soft">€420</p></div></div>
   <div id="bagmain"><button class="cta" id="checkout" type="button">Checkout</button><a class="keep" href="#" id="keep">Continue shopping</a></div>
-  <div class="end" id="end"><p>That's the end of the concept.</p><p class="soft">In a real shop, checkout would start here.</p><a class="cta" href="https://shandortenhoven.github.io/portfolio-website/">See more of my work</a></div>
+  <div class="end" id="end"><p>That's the end of the concept.</p><p class="soft">In a real shop, checkout would start here.</p><a class="cta" href="https://shandortenhoven.github.io/portfolio-website/">See my portfolio</a></div>
 </aside>
 
 <script>
@@ -339,7 +349,7 @@ mk($("tints"),true); mk($("ptints"),false);
 TINTS.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.textContent=t.id+(i<2?",":".");$("words").appendChild(b)});
 function setTint(i){
   tint=i; const t=TINTS[i];
-  $("tint").style.backgroundColor=t.mult; $("shl").style.backgroundColor=t.wall;
+  $("tint").style.backgroundColor=t.mult; document.documentElement.style.setProperty("--lens",t.wall); $("shl").style.backgroundColor=t.wall;
   all("#tints button,#ptints button,#words button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
   all(".tw").forEach(el=>el.textContent=t.id); fitHero();
   $("tintName").textContent=t.name;
