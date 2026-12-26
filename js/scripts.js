@@ -66,7 +66,7 @@ addEventListener('pageswap', e => {
 (() => {
   const row=nav && nav.querySelector('.row'), links=nav ? [...nav.querySelectorAll('nav a')] : [];
   if(!row || !links.length) return;
-  const HINT={work:'5 cases, 4 studies',about:'Background and skills',cv:'PDF',contact:'Email, LinkedIn'};
+  const HINT={work:'4 cases, 4 studies',about:'Background and skills',cv:'PDF',contact:'Email, LinkedIn'};
   const kindOf=a=>/cv/i.test(a.textContent)?'cv':(a.dataset.sec||(a.getAttribute('href').split('#')[1])||'').toLowerCase();
   const page=location.pathname.split('/').pop();
   const isCase=/^(moodstream|expert|energycheck|kubo|footnote)\.html$/.test(page);
@@ -191,7 +191,7 @@ if(isHome){
     const br=bigSh.getBoundingClientRect(), tn=bigSh.firstChild, rg=document.createRange();
     rg.setStart(tn,tn.length-1); rg.setEnd(tn,tn.length);
     const ink100=(rg.getBoundingClientRect().left-br.left)+100*(INK.advR-INK.rsbR-INK.lsbS);
-    const mm=parseFloat(getComputedStyle(pIn).paddingLeft)||20, base=100*(innerWidth-2*mm)/ink100;
+    const mm=parseFloat(getComputedStyle(pIn).paddingLeft)||20, base=100*(document.documentElement.clientWidth-2*mm)/ink100;
     bigSh.style.fontSize=base+'px'; bigSh2.style.fontSize=base+'px'; bigX=mm-INK.lsbS*base;
     bigW=bigSh.getBoundingClientRect().width; navW=navTarget||navSh.getBoundingClientRect().width;
     if(reduce) placeStill();
@@ -409,7 +409,7 @@ else {
 
 (() => {
   const MAIL = 'shandortenhoven@gmail.com';
-  const LINES = { peek: 'Hi, I’m Gus.', name: 'Gus · head of supervision', msg: 'Hi, I’m Gus. Like what my dad made?', cta: 'Get in touch' };
+  const LINES = { peek: 'Hi, I’m Gus.', name: 'Gus, head of supervision', msg: 'Hi, I’m Gus. Like what my dad made?', cta: 'Get in touch' };
   const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
   const wrap = document.createElement('div'); wrap.className = 'gl'; wrap.hidden = true;
   wrap.innerHTML = `<div class="gl-card" id="glCard" role="dialog" aria-labelledby="glName" hidden>
@@ -487,7 +487,7 @@ else {
     const kind = (document.querySelector('.c-meta .muted') || {}).textContent || '';
     const mk = (cls, txt) => { const el = document.createElement('span'); el.className = cls; el.textContent = txt; return el; };
     const rA = mk('r-a', role.textContent.trim()), rB = mk('r-b', title.textContent.trim());
-    if (kind) rB.appendChild(mk('k', ' · ' + kind.replace(/^Study · /, '')));
+    if (kind) rB.appendChild(mk('k', ', ' + kind.replace(/^Study · /, '').replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())));
     role.replaceChildren(rA, rB);
     new IntersectionObserver(es => es.forEach(e => nav.classList.toggle('ctx', !e.isIntersecting && e.boundingClientRect.top < 0)), { rootMargin: '-60px 0px 0px 0px' }).observe(title);
     const prog = document.createElement('span'); prog.className = 'nav-prog'; prog.setAttribute('aria-hidden', 'true'); nav.appendChild(prog);

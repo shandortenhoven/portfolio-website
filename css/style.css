@@ -532,14 +532,14 @@ figcaption{font-size:var(--t1)}
 .w-d .ln{margin-top:6px}
 .w-proj .shot{display:block;aspect-ratio:16/10}
 @media (min-width:861px){
-  .work{height:calc(100svh + var(--fold) + 4 * var(--step) + 35vh)}
+  .work{height:calc(100svh + var(--fold) + 3 * var(--step) + 35vh)}
   .w-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bone)}
   
   .w-in{position:absolute;inset:0;padding:calc(var(--navh) + env(safe-area-inset-top,0px) + clamp(20px,4vh,44px)) var(--m) clamp(24px,5vh,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);grid-template-rows:repeat(7,auto);align-content:center}
   .w-lab{grid-column:1/6;grid-row:1;margin-bottom:clamp(10px,2vh,22px)}
   .w-proj{display:contents}
   .w-t{grid-column:1/6;font-size:var(--t3);font-stretch:75%;color:#767B82;transition:font-stretch .7s var(--out),color .35s}
-  .w-proj:nth-of-type(1) .w-t{grid-row:2}.w-proj:nth-of-type(2) .w-t{grid-row:3}.w-proj:nth-of-type(3) .w-t{grid-row:4}.w-proj:nth-of-type(4) .w-t{grid-row:5}.w-proj:nth-of-type(5) .w-t{grid-row:6}
+  .w-proj:nth-of-type(1) .w-t{grid-row:2}.w-proj:nth-of-type(2) .w-t{grid-row:3}.w-proj:nth-of-type(3) .w-t{grid-row:4}.w-proj:nth-of-type(4) .w-t{grid-row:5}
   .w-t a{padding-block:.06em}
   .w-proj.on .w-t,.w-t a:hover{font-stretch:125%;color:var(--ink)}
   
@@ -801,3 +801,91 @@ html.intro-out .index li:nth-child(1){animation-delay:.28s}html.intro-out .index
 .fx-cur{margin:-3px 0 0 -5px;transform-origin:5px 3px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 
 @media (max-width:860px){ .mailrow a,.c-foot .mail{font-size:var(--t2)} }
+
+/* personality pass */
+@media (min-width:861px){ .c-sum.n3{grid-template-columns:repeat(3,minmax(0,1fr))} .c-sum.n3 dd{max-width:44ch} }
+.fnd .rows b{white-space:nowrap}.fnd .rows li{grid-template-columns:max-content 1fr;column-gap:24px}
+/* the Kubo recordings have black corners outside the phone frame */
+img[src*="Kubo/vault"],video[poster*="kubo-mock-up"]{border-radius:14.6% / 7.1%}
+main p,main dd,main figcaption{text-wrap:pretty}
+.dec .what p+p,.know .head p+p{margin-top:12px}
+.know .head p{max-width:60ch}
+.contact .hi{font-size:var(--t2);line-height:1.4;margin-top:clamp(26px,4vw,50px);max-width:34ch}
+.contact .hi+.mailrow{margin-top:18px}
+@media (min-width:861px){ .colo{padding-right:76px} }
+@media (max-width:860px){ .s-d .one{display:block;margin-top:4px;font-size:var(--t1);color:var(--ink)} .s-row a{align-items:start;padding-block:16px} }
+.nb{white-space:nowrap}
+/* keep the cover full width when max-height kicks in on wide, low screens */
+.c-cover{width:calc(100% + 2 * var(--m))}
+.vid:has(video[poster*="kubo-mock-up"]) .im{background:none}
+.fnd .head h2,.pair .head h2{margin-bottom:14px}
+@media (max-width:860px){ .split .vis .fullbtn,.full .vis .fullbtn{margin-left:var(--m)} }
+
+/* visual round: figure layouts with more variation in scale */
+.full .vis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.full .vis.marks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.full .vis.marks figure:first-child{grid-column:1/-1}
+.full .vis.marks figure:first-child .im{aspect-ratio:2/1;overflow:hidden}
+.full .vis.marks figure:first-child img{width:100%;height:100%;object-fit:cover}
+.dec li.wide .what{grid-column:3/10!important;grid-row:1!important;margin-bottom:clamp(20px,2.4vw,32px)}
+.dec li.wide .vis{grid-column:3/13!important;grid-row:2!important}
+.dec li.wide .vis .im img,.dec li.wide .vis .im video{width:100%;max-height:none}
+@media (max-width:860px){
+  .full .vis.four{grid-template-columns:1fr 1fr;gap:10px;margin-inline:0}
+  .full .vis.four figcaption{padding-inline:0}
+  .full .vis.marks{grid-template-columns:1fr}
+  .full .vis.marks figure:first-child .im{aspect-ratio:16/10}
+  .dec li.wide .what,.dec li.wide .vis{grid-column:1/-1!important}
+  .dec li.wide .what{margin-bottom:0}
+}
+.c-cover picture{display:contents}
+@media (min-width:861px){.c-cover picture img{object-fit:cover;object-position:0 50%}}
+.dec .im:has(img[src*="footnote/palette"]){background:none}
+@media (min-width:861px){
+  .ba.up .fig{grid-column:8/12;aspect-ratio:600/740}
+  .ba.up .tags{grid-column:8/12}
+}
+@media (max-width:860px){.ba.up .fig{aspect-ratio:600/740}}
+.ba.up .fig{background:#fff}
+.pair .cols .fullbtn{margin-top:10px}
+/* before/after: a handle on the line instead of a label over the image */
+.ba .fig::after{content:"";left:var(--x,50%);top:auto;bottom:14px;width:40px;height:40px;padding:0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14l-6 6 6 6M25 14l6 6-6 6M9 20h22'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 0 1px rgba(17,17,17,.14)}
+@media (min-width:861px){
+  .ba.wide .head{grid-column:3/10;margin-bottom:clamp(24px,3vw,40px)}
+  .ba.wide .fig{grid-column:1/-1;aspect-ratio:1600/760}
+  .ba.wide .tags{grid-column:1/-1}
+}
+@media (max-width:860px){.ba.wide .fig{aspect-ratio:1600/900}.ba.wide .fig img{object-fit:cover;object-position:0 0}}
+.dec .vis.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+@media (max-width:860px){.dec .vis.three{grid-template-columns:1fr}}
+@media (min-width:861px) and (max-aspect-ratio:2/1){.c-cover.top img{object-fit:cover;object-position:50% 0}}
+.c-cover video{display:block;width:100%;height:100%;object-fit:contain}
+.ba .tags{max-width:none}
+@media (min-width:861px){.ba.wide.full-h .fig{aspect-ratio:16/9}.ba.wide.full-h .fig img{object-fit:cover;object-position:50% 0}}
+@media (max-width:860px){.ba.wide.full-h .fig{aspect-ratio:16/10}}
+@media (min-width:861px){.c-cover video{object-fit:cover}}
+.c-cover.floor video{object-fit:cover;object-position:50% 100%}
+.full .vis.three.sq img{width:100%;max-height:none}
+.full.bleed .vis{margin-inline:calc(-1 * var(--m))}
+.full.bleed figcaption{padding-inline:var(--m)}
+@media (max-width:860px){
+  .full .vis.three.sq{grid-template-columns:1fr;gap:var(--gap)}
+  .full .vis.three.sq figcaption{padding-inline:var(--m)}
+  .full.bleed .vis .im img{aspect-ratio:4/3;object-fit:cover;object-position:60% 50%;width:100%;height:auto}
+}
+/* the compare button sits in the corner of the image, as a notch, so it covers less of the work */
+.cmp{left:0;bottom:0;box-shadow:none}
+.cmp:focus-visible{outline-offset:-4px}
+.reveal .tag{right:0;bottom:0;padding:9px 12px}
+@media (max-width:860px){.cmp{min-height:32px;padding:0 12px}.cmp::before{content:"";position:absolute;inset:-8px -8px 0 0}.reveal .tag{padding:6px 10px}}
+@media (min-width:861px){.reveal .tag{display:flex;align-items:center;min-height:40px;padding-block:0}}
+@media (min-width:861px){.w-proj:not(.on) .shot{transition:none}}
+@media (min-width:561px) and (max-width:860px){
+  .ba.up .fig,.ba.up .tags{max-width:420px;margin-inline:0}
+  .dec .vis.three,.full .vis.marks,.full .vis.three.sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .dec .vis.three figcaption,.full .vis.marks figcaption,.full .vis.three.sq figcaption{padding-inline:0}
+  .full .vis.marks,.full .vis.three.sq,.dec .vis.three{margin-inline:0}
+}
+
+/* without motion the hero name scrolls along: keep it under the header */
+@media (prefers-reduced-motion:reduce){ .big{z-index:54} }
